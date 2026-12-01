@@ -1,7 +1,7 @@
 /** Product pages — English. Same structure as produit.fr.js, same slugs order. */
 module.exports = {
   hubTitle: 'The EDI Insight modules',
-  hubDesc: "Four modules, one file to drop in: validation, address conversion, file generation and reject diagnosis. Everything runs in the browser, with no installation and no integration project.",
+  hubDesc: "Five modules, one file to drop in: validation, address conversion, file generation, reject diagnosis and X12 EDI file reading. Everything runs in the browser, with no installation and no integration project.",
   modules: [
     {
       slug: 'sepa-file-validation',
@@ -173,5 +173,79 @@ module.exports = {
         { q: 'Can a reject be retried as is?', a: 'It depends on the reason: some call for a simple correction and a resend, others rule out a retry, in particular when the account is closed or the mandate revoked. Every page states this explicitly.' },
       ],
     },
+    {
+      "slug": "x12-file-reader",
+      "nav": "EDI file reader",
+      "navDesc": "X12: 837, 277CA, 999, TA1 — free",
+      "kicker": "Module — X12 reading",
+      "teaser": "Open an X12 file (837, 277CA, 999, 997, TA1): the envelope is checked, rejected claims are listed and every error in an acknowledgment is located in the original file. Free, processed locally.",
+      "h1": "Read an X12 EDI file: 837, 277CA, 999, TA1",
+      "title": "Free X12 file reader online: 837, 277CA, 999, 997, TA1 — EDI Insight",
+      "desc": "Open an X12 EDI file in your browser: ISA/GS/ST envelopes checked, 837 claims balanced or not, 277CA rejections claim by claim, 999 errors located in the 837. Free, no account, processed locally.",
+      "lead": "An X12 file opens in a text editor and still cannot be read: a run of segments separated by tildes, control numbers to cross-check by hand, and a 999 that says “segment 11, error 8” without saying which claim it means. The reader answers the two everyday questions: is this file broken, and what did the payer do with it?",
+      "appQuery": {
+        "tab": "analyser",
+        "a": "lecteur"
+      },
+      "sections": [
+        {
+          "h2": "What is read",
+          "p": "The reader recognises the most common healthcare transaction sets and checks their envelope; it reads the content of the ones below.",
+          "list": [
+            "<b>Envelope</b> — ISA/IEA, GS/GE, ST/SE: control numbers and counters, with the segment to look at when one does not match.",
+            "<b>Professional 837</b> (005010X222A1) — every claim, its total (CLM02) compared with the sum of its service lines (SV102), to the cent.",
+            "<b>277CA</b> — the payer's claim acknowledgment: accepted and rejected claims, with their category and status code, matched to the 837 by claim identifier.",
+            "<b>999 and 997</b> — the functional acknowledgment: verdict per transaction set and per group, the faulty segment and element, with the meaning of the error codes.",
+            "<b>TA1</b> — the interchange acknowledgment, tied to the interchange it acknowledges."
+          ]
+        },
+        {
+          "h2": "What it changes compared with a text editor",
+          "p": "The gain is not syntax colouring: it is linking the files to each other.",
+          "list": [
+            "<b>The error put back in the original</b> — the segment a 999 rejected is found in the 837 and shown, with the claim it belongs to.",
+            "<b>Several files at once</b> — drop the 837 and its acknowledgments together: they attach by themselves, through the claim identifier or the interchange control number.",
+            "<b>Date mismatches</b> — a control number gets reused: an acknowledgment whose date does not match the loaded interchange is flagged instead of being matched wrongly.",
+            "<b>Large files</b> — the analysis runs in the background and the page stays responsive: files of several tens of MB remain readable."
+          ]
+        },
+        {
+          "h2": "What the reader does not do",
+          "p": "It reads and matches, it does not certify. A file with no finding here can still be rejected.",
+          "list": [
+            "It does not check a claim against all the rules of the implementation guide, nor against those of a payer or clearinghouse.",
+            "Claim content is read for the professional 837 only; other transaction sets have their envelope checked, nothing more.",
+            "277CA status codes are shown exactly as written in the file, with a link to X12's official lists.",
+            "A payer may give an acknowledgment code a narrower meaning than the standard: its companion guide prevails."
+          ]
+        },
+        {
+          "h2": "Free, no account, no file upload",
+          "p": "The reader is free and needs neither an account nor a subscription. The file is read in your browser: it is neither transmitted nor stored."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does my file go to a server?",
+          "a": "No. The analysis runs in your browser: the file is neither transmitted nor stored."
+        },
+        {
+          "q": "What is the difference between a TA1, a 999 and a 277CA?",
+          "a": "They are three acknowledgments at three levels. The TA1 says whether the envelope (ISA/IEA) is readable. The 999 says whether the transaction set respects the syntax and the implementation guide. The 277CA says, claim by claim, what the payer did with it. A positive TA1 says nothing about the rest of the file."
+        },
+        {
+          "q": "Does the reader validate my 837?",
+          "a": "Not against the full implementation guide. It checks the envelope and, for the professional 837, that a claim's total equals the sum of its lines. A full validation needs the payer's or clearinghouse's guide."
+        },
+        {
+          "q": "Do I need to load the 837 to read an acknowledgment?",
+          "a": "No, an acknowledgment reads on its own. With the 837 loaded as well, the reader finds the segment and the claim behind each error."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, with no account or subscription. The reference sets and SEPA file validation are free too; only the detailed resolutions of reject codes are a paid offer."
+        }
+      ]
+    }
   ],
 };

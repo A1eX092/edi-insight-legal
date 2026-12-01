@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Les modules d’EDI Insight — validation, adresses, génération, diagnostic</title>
-<meta name="description" content="Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.">
+<meta name="description" content="Fünf Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose und Lesen von X12-EDI-Dateien. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.">
 <link rel="canonical" href="https://ediinsight.app/de/produkt/">
 <link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/">
 <link rel="alternate" hreflang="en" href="https://ediinsight.app/en/product/">
@@ -17,17 +17,17 @@
 <meta property="og:site_name" content="EDI Insight">
 <meta property="og:url" content="https://ediinsight.app/de/produkt/">
 <meta property="og:title" content="Les modules d’EDI Insight — validation, adresses, génération, diagnostic">
-<meta property="og:description" content="Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.">
+<meta property="og:description" content="Fünf Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose und Lesen von X12-EDI-Dateien. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.">
 <meta property="og:image" content="https://ediinsight.app/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Les modules d’EDI Insight — validation, adresses, génération, diagnostic">
-<meta name="twitter:description" content="Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.">
+<meta name="twitter:description" content="Fünf Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose und Lesen von X12-EDI-Dateien. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "name": "Les modules d’EDI Insight — validation, adresses, génération, diagnostic",
-  "description": "Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.",
+  "description": "Fünf Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose und Lesen von X12-EDI-Dateien. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.",
   "url": "https://ediinsight.app/de/produkt/",
   "publisher": {"@type":"Organization","name":"EDI Insight","url":"https://ediinsight.app"}
 }
@@ -384,7 +384,8 @@
           <a href="https://ediinsight.app/de/produkt/adressumwandlung/">Adressumwandlung<span>Freies Format nach ISO 20022</span></a>
           <a href="https://ediinsight.app/de/produkt/dateigenerator/">Dateigenerator<span>Von der CSV zur Zahlungsdatei</span></a>
           <a href="https://ediinsight.app/de/produkt/rueckweisungsdiagnose/">Rückweisungsdiagnose<span>Vom Code zur Kundennachricht</span></a>
-          <a href="https://ediinsight.app/de/produkt/">Überblick<span>Die vier Module auf einer Seite</span></a>
+          <a href="https://ediinsight.app/de/produkt/x12-dateileser/">EDI-Dateileser<span>X12: 837, 277CA, 999, TA1 — kostenlos</span></a>
+          <a href="https://ediinsight.app/de/produkt/">Überblick<span>Die fünf Module auf einer Seite</span></a>
         </div>
       </div>
       <div class="navdrop">
@@ -423,7 +424,7 @@
   <header class="prod-head">
     <span class="eyebrow">Das Produkt</span>
     <h1>Die Module von EDI Insight</h1>
-    <p class="prod-lead">Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.</p>
+    <p class="prod-lead">Fünf Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose und Lesen von X12-EDI-Dateien. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://app.ediinsight.app/?lang=en&amp;utm_source=vitrine&amp;utm_campaign=de-produkt" target="_blank" rel="noopener">Web-App öffnen →</a>
       <a class="btn btn-ghost" href="https://ediinsight.app/de/sepa-rueckweisungscodes/">Referenzdaten durchsuchen</a>
@@ -461,6 +462,14 @@
         <p>Vom Code der Bank zur echten Ursache: die Maßnahme, wer handeln muss, ob eine Wiedereinreichung möglich ist, und die Nachricht für den Kunden.</p>
         <span class="lnk">Découvrir ce module →</span>
       </div>
+    </a>
+    <a class="card" href="https://ediinsight.app/de/produkt/x12-dateileser/">
+      <div class="body">
+        <span class="eyebrow">Modul — X12 lesen</span>
+        <h3 style="margin-top:8px">Eine X12-EDI-Datei lesen: 837, 277CA, 999, TA1</h3>
+        <p>Öffnen Sie eine X12-Datei (837, 277CA, 999, 997, TA1): Der Umschlag wird geprüft, abgelehnte Forderungen werden aufgelistet und jeder Fehler einer Bestätigung wird in der Originaldatei lokalisiert. Kostenlos, lokale Verarbeitung.</p>
+        <span class="lnk">Découvrir ce module →</span>
+      </div>
     </a></div>
 </main>
 <footer>
@@ -472,6 +481,7 @@
         <a href="https://ediinsight.app/de/produkt/adressumwandlung/">Adressumwandlung</a>
         <a href="https://ediinsight.app/de/produkt/dateigenerator/">Dateigenerator</a>
         <a href="https://ediinsight.app/de/produkt/rueckweisungsdiagnose/">Rückweisungsdiagnose</a>
+        <a href="https://ediinsight.app/de/produkt/x12-dateileser/">EDI-Dateileser</a>
       </div>
       <div class="foot-col">
         <h4>Referenzdaten</h4>

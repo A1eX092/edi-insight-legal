@@ -1,7 +1,7 @@
 /** Produktseiten — Deutsch. Gleiche Reihenfolge wie produit.fr.js. */
 module.exports = {
   hubTitle: 'Die Module von EDI Insight',
-  hubDesc: 'Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.',
+  hubDesc: 'Fünf Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose und Lesen von X12-EDI-Dateien. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.',
   modules: [
     {
       slug: 'sepa-dateipruefung',
@@ -173,5 +173,79 @@ module.exports = {
         { q: 'Kann eine Rückweisung unverändert erneut eingereicht werden?', a: 'Das hängt vom Grund ab: manche verlangen nur eine Korrektur und einen erneuten Versand, andere schließen die Wiedereinreichung aus, etwa bei geschlossenem Konto oder widerrufenem Mandat. Jede Seite sagt das ausdrücklich.' },
       ],
     },
+    {
+      "slug": "x12-dateileser",
+      "nav": "EDI-Dateileser",
+      "navDesc": "X12: 837, 277CA, 999, TA1 — kostenlos",
+      "kicker": "Modul — X12 lesen",
+      "teaser": "Öffnen Sie eine X12-Datei (837, 277CA, 999, 997, TA1): Der Umschlag wird geprüft, abgelehnte Forderungen werden aufgelistet und jeder Fehler einer Bestätigung wird in der Originaldatei lokalisiert. Kostenlos, lokale Verarbeitung.",
+      "h1": "Eine X12-EDI-Datei lesen: 837, 277CA, 999, TA1",
+      "title": "X12-Dateileser online, kostenlos: 837, 277CA, 999, 997, TA1 — EDI Insight",
+      "desc": "Öffnen Sie eine X12-EDI-Datei im Browser: ISA/GS/ST-Umschläge geprüft, 837-Forderungen ausgeglichen oder nicht, 277CA-Ablehnungen Forderung für Forderung, 999-Fehler im 837 lokalisiert. Kostenlos, ohne Konto, lokal verarbeitet.",
+      "lead": "Eine X12-Datei lässt sich im Texteditor öffnen, aber nicht lesen: eine Folge von Segmenten, durch Tilden getrennt, Kontrollnummern, die man von Hand abgleichen muss, und eine 999-Bestätigung, die „Segment 11, Fehler 8“ meldet, ohne zu sagen, welche Forderung gemeint ist. Der Leser beantwortet die beiden Alltagsfragen: Ist diese Datei defekt, und was hat der Kostenträger daraus gemacht?",
+      "appQuery": {
+        "tab": "analyser",
+        "a": "lecteur"
+      },
+      "sections": [
+        {
+          "h2": "Was gelesen wird",
+          "p": "Der Leser erkennt die gängigsten Transaktionssätze im Gesundheitswesen und prüft deren Umschlag; den Inhalt der folgenden liest er.",
+          "list": [
+            "<b>Umschlag</b> — ISA/IEA, GS/GE, ST/SE: Kontrollnummern und Zähler, mit dem Segment, das man ansehen muss, wenn eines nicht stimmt.",
+            "<b>837 professionell</b> (005010X222A1) — jede Forderung, ihr Gesamtbetrag (CLM02) verglichen mit der Summe ihrer Leistungszeilen (SV102), auf den Cent genau.",
+            "<b>277CA</b> — die Eingangsbestätigung des Kostenträgers: angenommene und abgelehnte Forderungen mit Kategorie und Statuscode, über ihre Kennung dem 837 zugeordnet.",
+            "<b>999 und 997</b> — die funktionale Bestätigung: Ergebnis je Transaktionssatz und je Gruppe, fehlerhaftes Segment und Element, mit der Bedeutung der Fehlercodes.",
+            "<b>TA1</b> — die Umschlagbestätigung, dem Austausch zugeordnet, den sie bestätigt."
+          ]
+        },
+        {
+          "h2": "Was sich gegenüber einem Texteditor ändert",
+          "p": "Der Gewinn liegt nicht in der Farbhervorhebung, sondern darin, die Dateien miteinander zu verknüpfen.",
+          "list": [
+            "<b>Der Fehler im Original</b> — das von einem 999 abgelehnte Segment wird im 837 gefunden und angezeigt, mit der zugehörigen Forderung.",
+            "<b>Mehrere Dateien auf einmal</b> — legen Sie den 837 und seine Bestätigungen zusammen ab: Sie ordnen sich von selbst zu, über die Forderungskennung oder die Kontrollnummer des Austauschs.",
+            "<b>Datumsabweichungen</b> — eine Kontrollnummer wird wiederverwendet: Eine Bestätigung, deren Datum nicht zum geladenen Austausch passt, wird gemeldet, statt fälschlich zugeordnet zu werden.",
+            "<b>Große Dateien</b> — die Analyse läuft im Hintergrund und die Seite bleibt reaktionsfähig: Dateien von mehreren zehn MB bleiben lesbar."
+          ]
+        },
+        {
+          "h2": "Was der Leser nicht tut",
+          "p": "Er liest und ordnet zu, er zertifiziert nicht. Eine Datei ohne Befund kann hier trotzdem abgelehnt werden.",
+          "list": [
+            "Er prüft eine Forderung nicht gegen alle Regeln des Implementierungsleitfadens, auch nicht gegen die eines Kostenträgers oder Clearinghouses.",
+            "Der Inhalt der Forderungen wird nur für den professionellen 837 gelesen; bei anderen Transaktionssätzen wird nur der Umschlag geprüft.",
+            "Die Statuscodes des 277CA werden so angezeigt, wie sie in der Datei stehen, mit einem Verweis auf die offiziellen Listen von X12.",
+            "Ein Kostenträger kann einem Bestätigungscode eine engere Bedeutung geben als die Norm: Sein Begleitleitfaden hat Vorrang."
+          ]
+        },
+        {
+          "h2": "Kostenlos, ohne Konto, ohne Dateiupload",
+          "p": "Der Leser ist kostenlos und verlangt weder ein Konto noch ein Abonnement. Die Datei wird in Ihrem Browser gelesen: Sie wird weder übertragen noch gespeichert."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wird meine Datei an einen Server gesendet?",
+          "a": "Nein. Die Analyse läuft in Ihrem Browser: Die Datei wird weder übertragen noch gespeichert."
+        },
+        {
+          "q": "Was ist der Unterschied zwischen TA1, 999 und 277CA?",
+          "a": "Es sind drei Bestätigungen auf drei Ebenen. Der TA1 sagt, ob der Umschlag (ISA/IEA) lesbar ist. Der 999 sagt, ob der Transaktionssatz Syntax und Implementierungsleitfaden einhält. Der 277CA sagt Forderung für Forderung, was der Kostenträger daraus gemacht hat. Ein positiver TA1 sagt nichts über den Rest der Datei."
+        },
+        {
+          "q": "Validiert der Leser meinen 837?",
+          "a": "Nicht gegen den vollständigen Implementierungsleitfaden. Er prüft den Umschlag und beim professionellen 837, ob der Betrag einer Forderung der Summe ihrer Zeilen entspricht. Eine vollständige Validierung setzt den Leitfaden des Kostenträgers oder Clearinghouses voraus."
+        },
+        {
+          "q": "Muss ich den 837 laden, um eine Bestätigung zu lesen?",
+          "a": "Nein, eine Bestätigung lässt sich allein lesen. Ist zusätzlich der 837 geladen, findet der Leser zu jedem Fehler das betroffene Segment und die Forderung."
+        },
+        {
+          "q": "Ist es kostenlos?",
+          "a": "Ja, ohne Konto und ohne Abonnement. Auch die Referenzen und die Prüfung von SEPA-Dateien bleiben kostenlos; kostenpflichtig sind nur die ausführlichen Lösungswege zu den Rückweisungscodes."
+        }
+      ]
+    }
   ],
 };

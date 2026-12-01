@@ -1686,18 +1686,21 @@ const STATIC_PAGES = [
   { url: 'produit/convertisseur-adresses/',   prio: '0.8', freq: 'monthly', alt: ALT_MODULE[1] },
   { url: 'produit/generateur-fichiers/',      prio: '0.8', freq: 'monthly', alt: ALT_MODULE[2] },
   { url: 'produit/diagnostic-rejets/',        prio: '0.8', freq: 'monthly', alt: ALT_MODULE[3] },
+  { url: 'produit/lecteur-fichiers-edi/',     prio: '0.8', freq: 'monthly', alt: ALT_MODULE[4] },
   { url: 'ressources/',          prio: '0.8', freq: 'weekly',  alt: ALT_RESSOURCES },
   { url: 'en/product/',          prio: '0.8', freq: 'monthly', alt: ALT_PRODUIT_HUB },
   { url: 'en/product/sepa-file-validation/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[0] },
   { url: 'en/product/address-converter/',    prio: '0.7', freq: 'monthly', alt: ALT_MODULE[1] },
   { url: 'en/product/file-generator/',       prio: '0.7', freq: 'monthly', alt: ALT_MODULE[2] },
   { url: 'en/product/reject-diagnosis/',     prio: '0.7', freq: 'monthly', alt: ALT_MODULE[3] },
+  { url: 'en/product/x12-file-reader/',      prio: '0.8', freq: 'monthly', alt: ALT_MODULE[4] },
   { url: 'en/resources/',        prio: '0.7', freq: 'weekly',  alt: ALT_RESSOURCES },
   { url: 'de/produkt/',          prio: '0.8', freq: 'monthly', alt: ALT_PRODUIT_HUB },
   { url: 'de/produkt/sepa-dateipruefung/',     prio: '0.7', freq: 'monthly', alt: ALT_MODULE[0] },
   { url: 'de/produkt/adressumwandlung/',       prio: '0.7', freq: 'monthly', alt: ALT_MODULE[1] },
   { url: 'de/produkt/dateigenerator/',         prio: '0.7', freq: 'monthly', alt: ALT_MODULE[2] },
   { url: 'de/produkt/rueckweisungsdiagnose/',  prio: '0.7', freq: 'monthly', alt: ALT_MODULE[3] },
+  { url: 'de/produkt/x12-dateileser/',         prio: '0.6', freq: 'monthly', alt: ALT_MODULE[4] },
   { url: 'de/ressourcen/',       prio: '0.7', freq: 'weekly',  alt: ALT_RESSOURCES },
   { url: 'adresses-structurees/',    prio: '0.9', freq: 'weekly', alt: ALT_ARTICLE },
   { url: 'en/structured-addresses/', prio: '0.8', freq: 'weekly', alt: ALT_ARTICLE },
@@ -1909,24 +1912,32 @@ function resolveHref(lang, href) {
 
 const NAV_STR = {
   fr: { produit: 'Produit', ressources: 'Ressources', overview: "Vue d'ensemble",
-        overviewDesc: 'Les quatre modules en une page', others: 'Voir les autres modules',
+        overviewDesc: 'Les cinq modules en une page', others: 'Voir les autres modules',
         faq: 'Questions fréquentes', tryTitle: 'Essayer sur un vrai fichier',
         tryText: "Le traitement s'exécute dans votre navigateur : rien n'est transmis ni stocké. La validation et les référentiels sont gratuits.",
         refTitle: 'Les référentiels', ebicsKey: 'Codes erreurs EBICS', isoKey: 'Motifs de rejet ISO',
         addrKey: 'Adresses structurées', guideVal: 'Guide →' },
   en: { produit: 'Product', ressources: 'Resources', overview: 'Overview',
-        overviewDesc: 'The four modules on one page', others: 'See the other modules',
+        overviewDesc: 'The five modules on one page', others: 'See the other modules',
         faq: 'Frequently asked questions', tryTitle: 'Try it on a real file',
         tryText: 'Processing runs in your browser: nothing is transmitted or stored. Validation and the reference data are free.',
         refTitle: 'Reference data', ebicsKey: 'EBICS error codes', isoKey: 'ISO reject reasons',
         addrKey: 'Structured addresses', guideVal: 'Guide →' },
   de: { produit: 'Produkt', ressources: 'Ressourcen', overview: 'Überblick',
-        overviewDesc: 'Die vier Module auf einer Seite', others: 'Die anderen Module ansehen',
+        overviewDesc: 'Die fünf Module auf einer Seite', others: 'Die anderen Module ansehen',
         faq: 'Häufige Fragen', tryTitle: 'An einer echten Datei testen',
         tryText: 'Die Verarbeitung läuft in Ihrem Browser: nichts wird übertragen oder gespeichert. Prüfung und Referenzdaten sind kostenlos.',
         refTitle: 'Die Referenzdaten', ebicsKey: 'EBICS-Fehlercodes', isoKey: 'ISO-Rückweisungsgründe',
         addrKey: 'Strukturierte Adressen', guideVal: 'Leitfaden →' },
 };
+
+/** Lien vers l'app depuis une page module : l'onglet précis si le module le déclare (`appQuery`), sinon l'accueil. */
+function moduleAppHref(mod, lang) {
+  if (!mod.appQuery) return `${APP}${appLangQuery(lang)}`;
+  const p = new URLSearchParams(mod.appQuery);
+  if (appLang(lang)) p.set('lang', appLang(lang));
+  return `${APP}?${p.toString()}`;
+}
 
 function productPage(mod, lang = 'fr') {
   const PR = PRODUCT[lang];
@@ -1976,7 +1987,7 @@ ${crumb(lang, [{ label: N.produit, href: SITE + P.produit }, { label: mod.nav }]
     <h1>${esc(mod.h1)}</h1>
     <p class="prod-lead">${esc(mod.lead)}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="${APP}${appLangQuery(lang)}" target="_blank" rel="noopener">${esc(HOME[lang].ctaApp)}</a>
+      <a class="btn btn-primary" href="${moduleAppHref(mod, lang)}" target="_blank" rel="noopener">${esc(HOME[lang].ctaApp)}</a>
       <a class="btn btn-ghost" href="${SITE}${P.produit}">${esc(N.others)}</a>
     </div>
   </header>
@@ -1992,7 +2003,7 @@ ${crumb(lang, [{ label: N.produit, href: SITE + P.produit }, { label: mod.nav }]
       <div class="aside-card">
         <h3>${esc(N.tryTitle)}</h3>
         <p>${esc(N.tryText)}</p>
-        <a class="btn btn-primary" href="${APP}${appLangQuery(lang)}" target="_blank" rel="noopener">${esc(HOME[lang].ctaApp)}</a>
+        <a class="btn btn-primary" href="${moduleAppHref(mod, lang)}" target="_blank" rel="noopener">${esc(HOME[lang].ctaApp)}</a>
       </div>
       <div class="aside-card">
         <h3>${esc(N.refTitle)}</h3>
