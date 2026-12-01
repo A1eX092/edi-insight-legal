@@ -51,7 +51,7 @@ module.exports = {
   },
   modules: {
     eyebrow: 'Le produit',
-    h2: "Cinq gestes du quotidien, un seul fichier à déposer",
+    h2: "Quatre gestes du quotidien, un seul fichier à déposer",
     p: "Chaque module répond à une situation concrète d'un service comptable, d'une trésorerie ou d'un back-office de flux.",
     cards: [
       {
@@ -81,13 +81,6 @@ module.exports = {
         h3: 'Comprendre un rejet',
         p: "Un pacs.002, un pain.002 ou un retour EBICS en main : le motif est traduit en cause réelle, en correction à appliquer et en message transmissible au client.",
         label: 'Découvrir le diagnostic →', to: 'PRODUIT:diagnostic-rejets',
-      },
-      {
-        shot: [['ko', '✕', 'CLM-0003 : 100,00 ≠ 90,00'], ['ok', '✓', '2 demandes acceptées sur 4'],
-               ['wn', '!', '999 : segment 11 refusé'], ['', '', 'Erreur 8 : éléments en erreur']],
-        h3: 'Lire un fichier EDI X12',
-        p: '837, 277CA, 999, TA1 : l’enveloppe est contrôlée, les demandes refusées sont listées et chaque erreur d’un accusé est replacée dans le fichier d’origine. Gratuit, sans compte.',
-        label: 'Découvrir le lecteur →', to: 'PRODUIT:lecteur-fichiers-edi',
       },
     ],
   },

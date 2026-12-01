@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ediinsight.app/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://ediinsight.app/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://ediinsight.app/de/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/"/>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://ediinsight.app/produit/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/"/>
@@ -168,16 +168,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ediinsight.app/produit/diagnostic-rejets/"/>
   </url>
   <url>
-    <loc>https://ediinsight.app/produit/lecteur-fichiers-edi/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/lecteur-fichiers-edi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ediinsight.app/en/product/x12-file-reader/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ediinsight.app/de/produkt/x12-dateileser/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ediinsight.app/produit/lecteur-fichiers-edi/"/>
-  </url>
-  <url>
     <loc>https://ediinsight.app/ressources/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -189,7 +179,7 @@
   </url>
   <url>
     <loc>https://ediinsight.app/en/product/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-09-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/"/>
@@ -238,16 +228,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ediinsight.app/produit/diagnostic-rejets/"/>
   </url>
   <url>
-    <loc>https://ediinsight.app/en/product/x12-file-reader/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/lecteur-fichiers-edi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ediinsight.app/en/product/x12-file-reader/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ediinsight.app/de/produkt/x12-dateileser/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ediinsight.app/produit/lecteur-fichiers-edi/"/>
-  </url>
-  <url>
     <loc>https://ediinsight.app/en/resources/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -259,7 +239,7 @@
   </url>
   <url>
     <loc>https://ediinsight.app/de/produkt/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-09-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/"/>
@@ -306,16 +286,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ediinsight.app/en/product/reject-diagnosis/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://ediinsight.app/de/produkt/rueckweisungsdiagnose/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ediinsight.app/produit/diagnostic-rejets/"/>
-  </url>
-  <url>
-    <loc>https://ediinsight.app/de/produkt/x12-dateileser/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ediinsight.app/produit/lecteur-fichiers-edi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ediinsight.app/en/product/x12-file-reader/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ediinsight.app/de/produkt/x12-dateileser/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ediinsight.app/produit/lecteur-fichiers-edi/"/>
   </url>
   <url>
     <loc>https://ediinsight.app/de/ressourcen/</loc>

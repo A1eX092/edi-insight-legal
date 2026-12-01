@@ -51,7 +51,7 @@ module.exports = {
   },
   modules: {
     eyebrow: 'Das Produkt',
-    h2: 'Fünf Handgriffe des Alltags, eine Datei zum Ablegen',
+    h2: 'Vier Handgriffe des Alltags, eine Datei zum Ablegen',
     p: 'Jedes Modul beantwortet eine konkrete Situation in der Buchhaltung, im Treasury oder im Zahlungsverkehr-Backoffice.',
     cards: [
       {
@@ -81,13 +81,6 @@ module.exports = {
         h3: 'Eine Rückweisung verstehen',
         p: 'Mit einer pacs.002, einer pain.002 oder einer EBICS-Rückmeldung wird aus dem Grund eine echte Ursache, eine Korrektur und eine Nachricht für den Kunden.',
         label: 'Diagnose entdecken →', to: 'PRODUIT:rueckweisungsdiagnose',
-      },
-      {
-        shot: [['ko', '✕', 'CLM-0003: 100,00 ≠ 90,00'], ['ok', '✓', '2 von 4 Forderungen angenommen'],
-               ['wn', '!', '999: Segment 11 abgelehnt'], ['', '', 'Fehler 8: Datenelementfehler']],
-        h3: 'Eine X12-EDI-Datei lesen',
-        p: '837, 277CA, 999, TA1: Der Umschlag wird geprüft, abgelehnte Forderungen werden aufgelistet und jeder Fehler einer Bestätigung wird in der Originaldatei verortet. Kostenlos, ohne Konto.',
-        label: 'Leser entdecken →', to: 'PRODUIT:x12-dateileser',
       },
     ],
   },

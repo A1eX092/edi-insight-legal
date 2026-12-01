@@ -4,7 +4,7 @@
  */
 module.exports = {
   hubTitle: 'Les modules d’EDI Insight',
-  hubDesc: "Cinq modules, un seul fichier à déposer : validation, conversion d'adresses, génération de fichiers, diagnostic de rejet et lecture de fichiers EDI X12. Tout s'exécute dans le navigateur, sans installation ni projet d'intégration.",
+  hubDesc: "Quatre modules, un seul fichier à déposer : validation, conversion d'adresses, génération de fichiers et diagnostic de rejet. Tout s'exécute dans le navigateur, sans installation ni projet d'intégration.",
   modules: [
     {
       slug: 'validation-fichiers-sepa',
@@ -176,79 +176,5 @@ module.exports = {
         { q: "Un rejet peut-il être rejoué tel quel ?", a: "Cela dépend du motif : certains appellent une simple correction et un renvoi, d'autres interdisent le rejeu, notamment quand le compte est clos ou le mandat révoqué. Chaque fiche l'indique explicitement." },
       ],
     },
-    {
-      "slug": "lecteur-fichiers-edi",
-      "nav": "Lecteur de fichiers EDI",
-      "navDesc": "X12 : 837, 277CA, 999, TA1 — gratuit",
-      "kicker": "Module — lecture X12",
-      "teaser": "Ouvrez un fichier X12 (837, 277CA, 999, 997, TA1) : l'enveloppe est contrôlée, les demandes refusées sont listées et chaque erreur d'un accusé est localisée dans le fichier d'origine. Gratuit, traitement local.",
-      "h1": "Lire un fichier EDI X12 : 837, 277CA, 999, TA1",
-      "title": "Lecteur de fichiers X12 en ligne : 837, 277CA, 999, 997, TA1 — EDI Insight",
-      "desc": "Ouvrez un fichier EDI X12 dans le navigateur : enveloppes ISA/GS/ST contrôlées, demandes 837 équilibrées ou non, refus du 277CA demande par demande, erreur du 999 localisée dans l'837. Gratuit, sans compte, traitement local.",
-      "lead": "Un fichier X12 s'ouvre dans un éditeur de texte, et ne se lit pas : une suite de segments séparés par des tildes, des numéros de contrôle à recouper à la main, et un accusé 999 qui annonce « segment 11, erreur 8 » sans dire de quelle demande il parle. Le lecteur répond aux deux questions du quotidien : ce fichier est-il cassé, et qu'en a fait le payeur ?",
-      "appQuery": {
-        "tab": "analyser",
-        "a": "lecteur"
-      },
-      "sections": [
-        {
-          "h2": "Ce qui est lu",
-          "p": "Le lecteur reconnaît les jeux de transaction les plus courants en santé et contrôle leur enveloppe ; il lit le contenu de ceux qui suivent.",
-          "list": [
-            "<b>Enveloppe</b> — ISA/IEA, GS/GE, ST/SE : numéros de contrôle et compteurs, avec le segment à regarder quand l'un ne concorde pas.",
-            "<b>837 professionnel</b> (005010X222A1) — chaque demande, son total (CLM02) comparé à la somme de ses lignes de service (SV102), au centime près.",
-            "<b>277CA</b> — l'accusé de réception du payeur : demandes acceptées et refusées, avec leur catégorie et leur code de statut, rapprochées de l'837 par leur identifiant.",
-            "<b>999 et 997</b> — l'accusé fonctionnel : verdict par jeu de transaction et par groupe, segment et élément fautifs, avec le sens des codes d'erreur.",
-            "<b>TA1</b> — l'accusé d'enveloppe, rattaché à l'échange qu'il accuse."
-          ]
-        },
-        {
-          "h2": "Ce qui change par rapport à un éditeur de texte",
-          "p": "Le gain n'est pas de mettre en couleur : c'est de relier les fichiers entre eux.",
-          "list": [
-            "<b>L'erreur replacée dans l'original</b> — le segment refusé par un 999 est retrouvé dans l'837, affiché, avec la demande concernée.",
-            "<b>Plusieurs fichiers d'un coup</b> — déposez l'837 et ses accusés ensemble : ils se rattachent seuls, par l'identifiant de la demande ou le numéro de contrôle de l'échange.",
-            "<b>Les écarts de date</b> — un numéro de contrôle se réutilise : un accusé dont la date ne correspond pas à l'échange chargé est signalé plutôt que rapproché à tort.",
-            "<b>Les gros fichiers</b> — l'analyse tourne en arrière-plan et la page reste réactive : des fichiers de plusieurs dizaines de Mo restent lisibles."
-          ]
-        },
-        {
-          "h2": "Ce que le lecteur ne fait pas",
-          "p": "Il lit et rapproche, il ne certifie pas. Un fichier sans anomalie ici peut encore être refusé.",
-          "list": [
-            "Il ne vérifie pas une demande contre l'ensemble des règles du guide d'implémentation, ni contre celles d'un payeur ou d'un concentrateur.",
-            "Le contenu des demandes n'est lu que pour le 837 professionnel ; les autres jeux ont leur enveloppe contrôlée, sans plus.",
-            "Les codes de statut du 277CA sont affichés tels qu'écrits dans le fichier, avec un renvoi vers les listes officielles de X12.",
-            "Un payeur peut donner à un code d'accusé un sens plus étroit que celui de la norme : son guide d'accompagnement prime."
-          ]
-        },
-        {
-          "h2": "Gratuit, sans compte, sans envoi de fichier",
-          "p": "Le lecteur est gratuit et ne demande ni compte ni abonnement. Le fichier est lu dans votre navigateur : il n'est ni transmis ni stocké."
-        }
-      ],
-      "faq": [
-        {
-          "q": "Mon fichier part-il sur un serveur ?",
-          "a": "Non. L'analyse s'exécute dans votre navigateur : le fichier n'est ni transmis ni stocké."
-        },
-        {
-          "q": "Quelle différence entre un TA1, un 999 et un 277CA ?",
-          "a": "Ce sont trois accusés à trois niveaux. Le TA1 dit si l'enveloppe (ISA/IEA) est lisible. Le 999 dit si le jeu de transaction respecte la syntaxe et le guide d'implémentation. Le 277CA dit, demande par demande, ce que le payeur en a fait. Un TA1 positif ne dit rien du reste du fichier."
-        },
-        {
-          "q": "Le lecteur valide-t-il mon 837 ?",
-          "a": "Pas au sens du guide d'implémentation complet. Il contrôle l'enveloppe et, pour le 837 professionnel, l'équilibre entre le total d'une demande et la somme de ses lignes. Une validation complète suppose le guide du payeur ou du concentrateur."
-        },
-        {
-          "q": "Faut-il charger l'837 pour lire un accusé ?",
-          "a": "Non, un accusé se lit seul. Avec l'837 chargé en plus, le lecteur retrouve le segment et la demande concernés par chaque erreur."
-        },
-        {
-          "q": "Est-ce gratuit ?",
-          "a": "Oui, sans compte ni abonnement. Les référentiels et la validation de fichiers SEPA restent également gratuits ; seules les résolutions détaillées des codes de rejet sont une offre payante."
-        }
-      ]
-    }
   ],
 };

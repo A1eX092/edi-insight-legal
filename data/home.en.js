@@ -55,7 +55,7 @@ module.exports = {
   },
   modules: {
     eyebrow: 'The product',
-    h2: 'Five everyday tasks, one file to drop in',
+    h2: 'Four everyday tasks, one file to drop in',
     p: 'Each module answers a concrete situation in an accounting department, a treasury team or a payments back office.',
     cards: [
       {
@@ -85,13 +85,6 @@ module.exports = {
         h3: 'Understand a reject',
         p: 'With a pacs.002, a pain.002 or an EBICS return in hand, the reason becomes a real cause, a correction to apply and a message you can send to the customer.',
         label: 'Explore the diagnosis →', to: 'PRODUIT:reject-diagnosis',
-      },
-      {
-        shot: [['ko', '✕', 'CLM-0003: 100.00 ≠ 90.00'], ['ok', '✓', '2 of 4 claims accepted'],
-               ['wn', '!', '999: segment 11 rejected'], ['', '', 'Error 8: data element errors']],
-        h3: 'Read an X12 EDI file',
-        p: '837, 277CA, 999, TA1: the envelope is checked, rejected claims are listed and every error in an acknowledgment is put back in the original file. Free, no account.',
-        label: 'Explore the reader →', to: 'PRODUIT:x12-file-reader',
       },
     ],
   },
