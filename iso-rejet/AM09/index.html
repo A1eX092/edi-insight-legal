@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Code rejet SEPA AM09 — Montant invalide | EDI Insight</title>
-<meta name="description" content="Rejet SEPA AM09 (Montant invalide) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<title>Code rejet SEPA AM09 — Montant d&#39;origine erroné | EDI Insight</title>
+<meta name="description" content="Rejet SEPA AM09 (Montant d&#39;origine erroné) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <link rel="canonical" href="https://ediinsight.app/iso-rejet/AM09/">
 <!--langalt fr=https://ediinsight.app/iso-rejet/AM09/ en=https://ediinsight.app/en/sepa-reject-codes/AM09/ de=https://ediinsight.app/de/sepa-rueckweisungscodes/AM09/-->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,18 +13,18 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EDI Insight">
 <meta property="og:url" content="https://ediinsight.app/iso-rejet/AM09/">
-<meta property="og:title" content="Code rejet SEPA AM09 — Montant invalide | EDI Insight">
-<meta property="og:description" content="Rejet SEPA AM09 (Montant invalide) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta property="og:title" content="Code rejet SEPA AM09 — Montant d&#39;origine erroné | EDI Insight">
+<meta property="og:description" content="Rejet SEPA AM09 (Montant d&#39;origine erroné) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <meta property="og:image" content="https://ediinsight.app/og-image.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Code rejet SEPA AM09 — Montant invalide | EDI Insight">
-<meta name="twitter:description" content="Rejet SEPA AM09 (Montant invalide) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta name="twitter:title" content="Code rejet SEPA AM09 — Montant d&#39;origine erroné | EDI Insight">
+<meta name="twitter:description" content="Rejet SEPA AM09 (Montant d&#39;origine erroné) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Code rejet SEPA AM09 — Montant invalide | EDI Insight",
-  "description": "Rejet SEPA AM09 (Montant invalide) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
+  "name": "Code rejet SEPA AM09 — Montant d'origine erroné | EDI Insight",
+  "description": "Rejet SEPA AM09 (Montant d'origine erroné) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
   "url": "https://ediinsight.app/iso-rejet/AM09/",
   "publisher": {"@type":"Organization","name":"EDI Insight","url":"https://ediinsight.app"}
 }
@@ -206,6 +206,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -428,11 +438,11 @@
     <header class="ref-head">
       <p class="ref-kicker">Code rejet SEPA / ISO 20022</p>
       <h1 class="ref-code mono">AM09</h1>
-      <p class="ref-label">MONTANT INVALIDE</p>
+      <p class="ref-label">MONTANT CONTESTE</p>
       <div class="badge-row">
         <span class="badge badge-blocking">Erreur</span>
         <span class="badge badge-family">SCT Reject/Return</span>
-        <span class="badge badge-cfonb">CFONB 68</span>
+        <span class="badge badge-cfonb">CFONB 73</span>
       </div>
     </header>
 
@@ -443,12 +453,13 @@
         <div class="ref-section">
           <div class="ref-section-title">Signification</div>
           <div class="ref-section-box">
-            <p class="ref-desc" style="margin-bottom:18px">Le montant de l&#39;opération n&#39;est pas conforme aux contrôles attendus.</p>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Montant invalide.
-S&#39;applique au rejet (Reject).</p>
+            <p class="ref-desc" style="margin-bottom:18px">Le donneur d&#39;ordre a émis le virement pour un mauvais montant.</p>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Le donneur d&#39;ordre a adressé un virement SEPA ou un virement SEPA instantané sous un mauvais montant (montant d&#39;origine erroné).
+S&#39;applique à la demande de retour de fonds à l&#39;initiative du donneur d&#39;ordre (RFRO).</p>
           </div>
         </div>
 
+        
         <!-- CAUSES — FLOUTÉES -->
         
 <div class="locked-section" aria-label="Causes fréquentes">
@@ -492,11 +503,11 @@ S&#39;applique au rejet (Reject).</p>
   <div class="ref-section-box">
     <ul class="related-list">
       <li><a href="/iso-rejet/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">IBAN invalide ou inexploitable</span></a></li>
-      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Compte bénéficiaire inexistant</span></a></li>
+      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Coordonnées du bénéficiaire invalides</span></a></li>
       <li><a href="/iso-rejet/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Compte bénéficiaire clôturé</span></a></li>
       <li><a href="/iso-rejet/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Compte sous opposition ou bloqué</span></a></li>
-      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte débiteur clôturé</span></a></li>
-      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction interdite</span></a></li>
+      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte de consommateur en prélèvement interentreprises</span></a></li>
+      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Opération non admise sur ce compte</span></a></li>
     </ul>
   </div>
 </div>
@@ -521,7 +532,7 @@ S&#39;applique au rejet (Reject).</p>
           
           <div class="aside-row">
             <span class="aside-key">Code CFONB</span>
-            <span class="aside-val">68</span>
+            <span class="aside-val">73</span>
           </div>
           <div class="aside-row">
             <span class="aside-key">Rejeu</span>

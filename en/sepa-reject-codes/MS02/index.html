@@ -207,6 +207,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -450,6 +460,7 @@ Applies to the debtor&#39;s refusal before settlement, rejects, returns and reve
           </div>
         </div>
 
+        
         <!-- CAUSES — FLOUTÉES -->
         
 <div class="locked-section" aria-label="Common causes">
@@ -495,7 +506,7 @@ Applies to the debtor&#39;s refusal before settlement, rejects, returns and reve
       <li><a href="/en/sepa-reject-codes/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">Invalid or unusable IBAN</span></a></li>
       <li><a href="/en/sepa-reject-codes/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Account closed</span></a></li>
       <li><a href="/en/sepa-reject-codes/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Account blocked or under a stop order</span></a></li>
-      <li><a href="/en/sepa-reject-codes/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Debtor account closed</span></a></li>
+      <li><a href="/en/sepa-reject-codes/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Consumer account in a B2B direct debit</span></a></li>
       <li><a href="/en/sepa-reject-codes/AM04/"><span class="rel-code">AM04</span><span class="rel-desc">Insufficient funds</span></a></li>
       <li><a href="/en/sepa-reject-codes/MS03/"><span class="rel-code">MS03</span><span class="rel-desc">No reason given</span></a></li>
     </ul>

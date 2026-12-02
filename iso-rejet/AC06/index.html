@@ -206,6 +206,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -461,6 +471,33 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
           </div>
         </div>
 
+        
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Où vous le rencontrez</h2>
+          <div class="ref-section-box ref-prose"><ul><li><strong>Virement SEPA :</strong> en retour.</li><li><strong>Virement SEPA instantané :</strong> en rejet.</li><li><strong>Prélèvement SEPA, Core et B2B :</strong> en rejet ou en retour.</li><li><strong>Dans le camt.054 :</strong> le guide CFONB donne l'exemple de trois virements retournés pour AC01, AC04 et AC06, comptabilisés un par un sur le compte du donneur d'ordre.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que dit le code</h2>
+          <div class="ref-section-box ref-prose"><p>Code CFONB 34, « OPPOSITION SUR COMPTE ». Le compte est frappé d'opposition ou bloqué, et l'opposition doit être antérieure à la date de règlement interbancaire de l'opération. En prélèvement, le code couvre aussi le cas d'un compte sur lequel le prélèvement SEPA est interdit.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Les causes habituelles</h2>
+          <div class="ref-section-box ref-prose"><ul><li>La banque a bloqué le compte, ou le prélèvement, sur <strong>décision de justice</strong>.</li><li>La banque a bloqué le compte elle-même, par exemple sur <strong>soupçon d'utilisation frauduleuse</strong> ou <strong>à la demande du titulaire</strong>.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que vous pouvez faire</h2>
+          <div class="ref-section-box ref-prose"><p>Contactez le bénéficiaire ou le débiteur pour obtenir un autre compte, ou convenir d'un autre moyen de paiement. Inutile de représenter sur le même compte tant que le blocage dure.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">À ne pas confondre avec AG01</h2>
+          <div class="ref-section-box ref-prose"><p>AG01 (« opération non admise ») vise un compte qui, <strong>par nature</strong>, n'accepte pas l'opération : par exemple un compte d'épargne qui ne peut pas être prélevé. AC06 vise un compte qui accepte normalement l'opération, mais qui est <strong>bloqué</strong>.</p></div>
+        </section>
+        <section class="ref-section">
+          <div class="ref-section-box ref-sources"><strong>Sources officielles</strong>
+            <ul><li>CFONB, Guide d&#39;utilisation ISO 20022, relevés d&#39;opérations camt.054, v1.4, novembre 2022</li><li>CFONB, Liste interbancaire des codes motifs de rejet/retour et autres exceptions, brochure clientèle, version 9, décembre 2019</li><li>EPC, Guidance on Reason Codes for SDD R-transactions (EPC173-14), version 8.0, novembre 2024</li></ul>
+          </div>
+        </section>
+
         <!-- CAUSES — FLOUTÉES -->
         
 <div class="locked-section" aria-label="Causes fréquentes">
@@ -504,11 +541,11 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
   <div class="ref-section-box">
     <ul class="related-list">
       <li><a href="/iso-rejet/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">IBAN invalide ou inexploitable</span></a></li>
-      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Compte bénéficiaire inexistant</span></a></li>
+      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Coordonnées du bénéficiaire invalides</span></a></li>
       <li><a href="/iso-rejet/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Compte bénéficiaire clôturé</span></a></li>
-      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte débiteur clôturé</span></a></li>
-      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction interdite</span></a></li>
-      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Opération non autorisée</span></a></li>
+      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte de consommateur en prélèvement interentreprises</span></a></li>
+      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Opération non admise sur ce compte</span></a></li>
+      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Code opération ou format incorrect</span></a></li>
     </ul>
   </div>
 </div>

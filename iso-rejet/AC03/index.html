@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Code rejet SEPA AC03 — Compte bénéficiaire inexistant | EDI Insight</title>
-<meta name="description" content="Rejet SEPA AC03 (Compte bénéficiaire inexistant) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<title>Code rejet SEPA AC03 — Coordonnées du bénéficiaire invalides | EDI Insight</title>
+<meta name="description" content="Rejet SEPA AC03 (Coordonnées du bénéficiaire invalides) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <link rel="canonical" href="https://ediinsight.app/iso-rejet/AC03/">
 <link rel="alternate" hreflang="fr" href="https://ediinsight.app/iso-rejet/AC03/">
 <link rel="alternate" hreflang="de" href="https://ediinsight.app/de/sepa-rueckweisungscodes/AC03/">
@@ -16,18 +16,18 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EDI Insight">
 <meta property="og:url" content="https://ediinsight.app/iso-rejet/AC03/">
-<meta property="og:title" content="Code rejet SEPA AC03 — Compte bénéficiaire inexistant | EDI Insight">
-<meta property="og:description" content="Rejet SEPA AC03 (Compte bénéficiaire inexistant) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta property="og:title" content="Code rejet SEPA AC03 — Coordonnées du bénéficiaire invalides | EDI Insight">
+<meta property="og:description" content="Rejet SEPA AC03 (Coordonnées du bénéficiaire invalides) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <meta property="og:image" content="https://ediinsight.app/og-image.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Code rejet SEPA AC03 — Compte bénéficiaire inexistant | EDI Insight">
-<meta name="twitter:description" content="Rejet SEPA AC03 (Compte bénéficiaire inexistant) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta name="twitter:title" content="Code rejet SEPA AC03 — Coordonnées du bénéficiaire invalides | EDI Insight">
+<meta name="twitter:description" content="Rejet SEPA AC03 (Coordonnées du bénéficiaire invalides) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Code rejet SEPA AC03 — Compte bénéficiaire inexistant | EDI Insight",
-  "description": "Rejet SEPA AC03 (Compte bénéficiaire inexistant) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
+  "name": "Code rejet SEPA AC03 — Coordonnées du bénéficiaire invalides | EDI Insight",
+  "description": "Rejet SEPA AC03 (Coordonnées du bénéficiaire invalides) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
   "url": "https://ediinsight.app/iso-rejet/AC03/",
   "publisher": {"@type":"Organization","name":"EDI Insight","url":"https://ediinsight.app"}
 }
@@ -209,6 +209,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -431,11 +441,11 @@
     <header class="ref-head">
       <p class="ref-kicker">Code rejet SEPA / ISO 20022</p>
       <h1 class="ref-code mono">AC03</h1>
-      <p class="ref-label">COMPTE INEXISTANT</p>
+      <p class="ref-label">COORD. BANC. INEXPLOIT.</p>
       <div class="badge-row">
         <span class="badge badge-blocking">Erreur</span>
         <span class="badge badge-family">SCT Reject/Return</span>
-        <span class="badge badge-cfonb">CFONB 13</span>
+        <span class="badge badge-cfonb">CFONB 12</span>
       </div>
     </header>
 
@@ -446,11 +456,34 @@
         <div class="ref-section">
           <div class="ref-section-title">Signification</div>
           <div class="ref-section-box">
-            <p class="ref-desc" style="margin-bottom:18px">Le compte bénéficiaire indiqué n&#39;existe pas ou n&#39;est pas reconnu par la banque.</p>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Le compte du bénéficiaire est inexistant.
-S&#39;applique au rejet (Reject) et au retour (Return).</p>
+            <p class="ref-desc" style="margin-bottom:18px">Les coordonnées du compte du bénéficiaire sont invalides : l&#39;IBAN du bénéficiaire est incorrect.</p>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">L&#39;IBAN du bénéficiaire est incorrect (IBAN d&#39;origine erroné).
+S&#39;applique notamment à la demande de retour de fonds à l&#39;initiative du donneur d&#39;ordre (RFRO), quand un virement SEPA ou un virement SEPA instantané a été émis sous un mauvais IBAN.</p>
           </div>
         </div>
+
+        
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que dit le code</h2>
+          <div class="ref-section-box ref-prose"><p>AC03 signale que les coordonnées du compte du bénéficiaire sont invalides. On le rencontre en virement SEPA, en prélèvement SEPA et dans les demandes de retour de fonds. Son nom ISO est « InvalidCreditorAccountNumber ». Le CFONB l'associe au code 12, « COORD. BANC. INEXPLOIT. », et le décrit comme un IBAN du bénéficiaire incorrect dans le virement SEPA.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Le cas décrit en détail par le CFONB et l&#39;EPC : la demande de retour de fonds</h2>
+          <div class="ref-section-box ref-prose"><ul><li>Vous avez émis un virement SEPA ou un virement instantané <strong>sous un mauvais IBAN</strong> : c'est vous qui l'avez sélectionné ou saisi. Votre banque demande alors le retour des fonds à la banque qui les a reçus, par une demande de retour à l'initiative du donneur d'ordre (RFRO), avec le motif AC03, « IBAN d'origine erroné ».</li><li><strong>Le retour n'est pas garanti :</strong> il dépend de l'accord du bénéficiaire. Votre banque doit vous en informer.</li><li><strong>Délai :</strong> la banque du bénéficiaire doit répondre à un RFRO dans les 15 jours ouvrés bancaires qui suivent sa réception.</li><li><strong>Réponses négatives possibles :</strong> AC04 si le compte est clôturé, AM04 si le compte n'a plus les fonds.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">AC03 ou AC01 ?</h2>
+          <div class="ref-section-box ref-prose"><ul><li><strong>AC01 :</strong> la banque destinataire ne reconnaît pas les coordonnées. Le virement n'a pas abouti.</li><li><strong>AC03 :</strong> le compte existe, mais ce n'est pas le bon. Dans le cas du RFRO, le virement a abouti sur un autre compte que celui prévu.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que vous pouvez faire</h2>
+          <div class="ref-section-box ref-prose"><ul><li><strong>Corrigez la cause chez vous :</strong> l'EPC recommande d'adapter vos processus de saisie pour éviter de sélectionner un mauvais IBAN, et d'être plus attentif au moment de choisir ou de saisir l'IBAN. Contrôlez vos tiers avant envoi : clé IBAN, cohérence entre le nom et le compte.</li><li><strong>En rejet ou en retour</strong>, demandez au bénéficiaire ou au débiteur ses coordonnées exactes avant de réémettre.</li></ul></div>
+        </section>
+        <section class="ref-section">
+          <div class="ref-section-box ref-sources"><strong>Sources officielles</strong>
+            <ul><li>CFONB, Liste interbancaire des délais et des codes de motifs de rejet, retour et autres exceptions, version 8.0, juin 2026</li><li>CFONB, Liste interbancaire des codes motifs de rejet/retour et autres exceptions, brochure clientèle, version 9, décembre 2019</li><li>EPC, Guidance on Reason Codes for SCT Inst R-transactions (EPC059-18), version 7.1</li></ul>
+          </div>
+        </section>
 
         <!-- CAUSES — FLOUTÉES -->
         
@@ -497,9 +530,9 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
       <li><a href="/iso-rejet/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">IBAN invalide ou inexploitable</span></a></li>
       <li><a href="/iso-rejet/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Compte bénéficiaire clôturé</span></a></li>
       <li><a href="/iso-rejet/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Compte sous opposition ou bloqué</span></a></li>
-      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte débiteur clôturé</span></a></li>
-      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction interdite</span></a></li>
-      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Opération non autorisée</span></a></li>
+      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte de consommateur en prélèvement interentreprises</span></a></li>
+      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Opération non admise sur ce compte</span></a></li>
+      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Code opération ou format incorrect</span></a></li>
     </ul>
   </div>
 </div>
@@ -524,7 +557,7 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
           
           <div class="aside-row">
             <span class="aside-key">Code CFONB</span>
-            <span class="aside-val">13</span>
+            <span class="aside-val">12</span>
           </div>
           <div class="aside-row">
             <span class="aside-key">Rejeu</span>

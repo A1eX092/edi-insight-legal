@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Code rejet SEPA AC13 — Compte débiteur clôturé | EDI Insight</title>
-<meta name="description" content="Rejet SEPA AC13 (Compte débiteur clôturé) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<title>Code rejet SEPA AC13 — Compte de consommateur en prélèvement interentreprises | EDI Insight</title>
+<meta name="description" content="Rejet SEPA AC13 (Compte de consommateur en prélèvement interentreprises) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <link rel="canonical" href="https://ediinsight.app/iso-rejet/AC13/">
 <!--langalt fr=https://ediinsight.app/iso-rejet/AC13/ en=https://ediinsight.app/en/sepa-reject-codes/AC13/ de=https://ediinsight.app/de/sepa-rueckweisungscodes/AC13/-->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,18 +13,18 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EDI Insight">
 <meta property="og:url" content="https://ediinsight.app/iso-rejet/AC13/">
-<meta property="og:title" content="Code rejet SEPA AC13 — Compte débiteur clôturé | EDI Insight">
-<meta property="og:description" content="Rejet SEPA AC13 (Compte débiteur clôturé) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta property="og:title" content="Code rejet SEPA AC13 — Compte de consommateur en prélèvement interentreprises | EDI Insight">
+<meta property="og:description" content="Rejet SEPA AC13 (Compte de consommateur en prélèvement interentreprises) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <meta property="og:image" content="https://ediinsight.app/og-image.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Code rejet SEPA AC13 — Compte débiteur clôturé | EDI Insight">
-<meta name="twitter:description" content="Rejet SEPA AC13 (Compte débiteur clôturé) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta name="twitter:title" content="Code rejet SEPA AC13 — Compte de consommateur en prélèvement interentreprises | EDI Insight">
+<meta name="twitter:description" content="Rejet SEPA AC13 (Compte de consommateur en prélèvement interentreprises) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Code rejet SEPA AC13 — Compte débiteur clôturé | EDI Insight",
-  "description": "Rejet SEPA AC13 (Compte débiteur clôturé) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
+  "name": "Code rejet SEPA AC13 — Compte de consommateur en prélèvement interentreprises | EDI Insight",
+  "description": "Rejet SEPA AC13 (Compte de consommateur en prélèvement interentreprises) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
   "url": "https://ediinsight.app/iso-rejet/AC13/",
   "publisher": {"@type":"Organization","name":"EDI Insight","url":"https://ediinsight.app"}
 }
@@ -206,6 +206,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -428,11 +438,11 @@
     <header class="ref-head">
       <p class="ref-kicker">Code rejet SEPA / ISO 20022</p>
       <h1 class="ref-code mono">AC13</h1>
-      <p class="ref-label">COMPTE DEBITEUR CLOT.</p>
+      <p class="ref-label">PAS D&#39;AUTORISATION</p>
       <div class="badge-row">
         <span class="badge badge-blocking">Erreur</span>
         <span class="badge badge-family">SCT Reject/Return</span><span class="badge badge-family">SDD Core/B2B</span>
-        <span class="badge badge-cfonb">CFONB 15</span>
+        <span class="badge badge-cfonb">CFONB 31</span>
       </div>
     </header>
 
@@ -443,13 +453,13 @@
         <div class="ref-section">
           <div class="ref-section-title">Signification</div>
           <div class="ref-section-box">
-            <p class="ref-desc" style="margin-bottom:18px">Le compte du donneur d&#39;ordre utilisé pour émettre l&#39;opération n&#39;est plus actif.</p>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Compte du donneur d&#39;ordre soldé / clôturé.
-S&#39;applique au rejet (Reject).
-En prélèvement interentreprises (SDD B2B), AC13 a un autre sens (CFONB 31) : le compte du débiteur est un compte de consommateur, incompatible avec ce schéma.</p>
+            <p class="ref-desc" style="margin-bottom:18px">Le compte du débiteur est un compte de consommateur : il ne peut pas être débité par un prélèvement SEPA interentreprises (B2B).</p>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Le compte du débiteur est un compte de consommateur.
+S&#39;applique au rejet (Reject) et au retour (Return), en prélèvement SEPA interentreprises uniquement.</p>
           </div>
         </div>
 
+        
         <!-- CAUSES — FLOUTÉES -->
         
 <div class="locked-section" aria-label="Causes fréquentes">
@@ -493,11 +503,11 @@ En prélèvement interentreprises (SDD B2B), AC13 a un autre sens (CFONB 31) : l
   <div class="ref-section-box">
     <ul class="related-list">
       <li><a href="/iso-rejet/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">IBAN invalide ou inexploitable</span></a></li>
-      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Compte bénéficiaire inexistant</span></a></li>
+      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Coordonnées du bénéficiaire invalides</span></a></li>
       <li><a href="/iso-rejet/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Compte bénéficiaire clôturé</span></a></li>
       <li><a href="/iso-rejet/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Compte sous opposition ou bloqué</span></a></li>
-      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction interdite</span></a></li>
-      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Opération non autorisée</span></a></li>
+      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Opération non admise sur ce compte</span></a></li>
+      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Code opération ou format incorrect</span></a></li>
     </ul>
   </div>
 </div>
@@ -522,7 +532,7 @@ En prélèvement interentreprises (SDD B2B), AC13 a un autre sens (CFONB 31) : l
           
           <div class="aside-row">
             <span class="aside-key">Code CFONB</span>
-            <span class="aside-val">15</span>
+            <span class="aside-val">31</span>
           </div>
           <div class="aside-row">
             <span class="aside-key">Rejeu</span>

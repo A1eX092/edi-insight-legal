@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEPA return code AC13 — Debtor account closed | EDI Insight</title>
-<meta name="description" content="SEPA return reason AC13 (Debtor account closed): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.">
+<title>SEPA return code AC13 — Consumer account in a B2B direct debit | EDI Insight</title>
+<meta name="description" content="SEPA return reason AC13 (Consumer account in a B2B direct debit): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.">
 <link rel="canonical" href="https://ediinsight.app/en/sepa-reject-codes/AC13/">
 <meta name="robots" content="noindex, follow">
 <!--langalt fr=https://ediinsight.app/iso-rejet/AC13/ en=https://ediinsight.app/en/sepa-reject-codes/AC13/ de=https://ediinsight.app/de/sepa-rueckweisungscodes/AC13/-->
@@ -14,18 +14,18 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EDI Insight">
 <meta property="og:url" content="https://ediinsight.app/en/sepa-reject-codes/AC13/">
-<meta property="og:title" content="SEPA return code AC13 — Debtor account closed | EDI Insight">
-<meta property="og:description" content="SEPA return reason AC13 (Debtor account closed): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.">
+<meta property="og:title" content="SEPA return code AC13 — Consumer account in a B2B direct debit | EDI Insight">
+<meta property="og:description" content="SEPA return reason AC13 (Consumer account in a B2B direct debit): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.">
 <meta property="og:image" content="https://ediinsight.app/og-image.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SEPA return code AC13 — Debtor account closed | EDI Insight">
-<meta name="twitter:description" content="SEPA return reason AC13 (Debtor account closed): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.">
+<meta name="twitter:title" content="SEPA return code AC13 — Consumer account in a B2B direct debit | EDI Insight">
+<meta name="twitter:description" content="SEPA return reason AC13 (Consumer account in a B2B direct debit): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "SEPA return code AC13 — Debtor account closed | EDI Insight",
-  "description": "SEPA return reason AC13 (Debtor account closed): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.",
+  "name": "SEPA return code AC13 — Consumer account in a B2B direct debit | EDI Insight",
+  "description": "SEPA return reason AC13 (Consumer account in a B2B direct debit): why it happens, what to check and how to fix it. Causes and step-by-step fix in EDI Insight, 3 resolutions free.",
   "url": "https://ediinsight.app/en/sepa-reject-codes/AC13/",
   "publisher": {"@type":"Organization","name":"EDI Insight","url":"https://ediinsight.app"}
 }
@@ -207,6 +207,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -429,11 +439,11 @@
     <header class="ref-head">
       <p class="ref-kicker">SEPA / ISO 20022 reject code</p>
       <h1 class="ref-code mono">AC13</h1>
-      <p class="ref-label">Debtor account closed</p>
+      <p class="ref-label">Consumer account in a B2B direct debit</p>
       <div class="badge-row">
         <span class="badge badge-blocking">Error</span>
         <span class="badge badge-family">SCT Reject/Return</span><span class="badge badge-family">SDD Core/B2B</span>
-        <span class="badge badge-cfonb">CFONB 15</span>
+        <span class="badge badge-cfonb">CFONB 31</span>
       </div>
     </header>
 
@@ -444,13 +454,13 @@
         <div class="ref-section">
           <div class="ref-section-title">Meaning</div>
           <div class="ref-section-box">
-            <p class="ref-desc" style="margin-bottom:18px">The originating account used to issue the transaction is no longer active.</p>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Originator&#39;s account closed out / closed.
-Applies to rejects.
-In a B2B direct debit (SDD B2B), AC13 has another meaning (CFONB 31): the debtor&#39;s account is a consumer account, which is incompatible with that scheme.</p>
+            <p class="ref-desc" style="margin-bottom:18px">The debtor&#39;s account is a consumer account: it cannot be debited by a SEPA B2B direct debit.</p>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">The debtor&#39;s account is a consumer account.
+Applies to rejects and returns, for SEPA B2B direct debits only.</p>
           </div>
         </div>
 
+        
         <!-- CAUSES — FLOUTÉES -->
         
 <div class="locked-section" aria-label="Common causes">
@@ -494,11 +504,11 @@ In a B2B direct debit (SDD B2B), AC13 has another meaning (CFONB 31): the debtor
   <div class="ref-section-box">
     <ul class="related-list">
       <li><a href="/en/sepa-reject-codes/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">Invalid or unusable IBAN</span></a></li>
-      <li><a href="/en/sepa-reject-codes/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Beneficiary account does not exist</span></a></li>
+      <li><a href="/en/sepa-reject-codes/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Invalid beneficiary account details</span></a></li>
       <li><a href="/en/sepa-reject-codes/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Account closed</span></a></li>
       <li><a href="/en/sepa-reject-codes/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Account blocked or under a stop order</span></a></li>
-      <li><a href="/en/sepa-reject-codes/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction forbidden</span></a></li>
-      <li><a href="/en/sepa-reject-codes/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Transaction not authorised</span></a></li>
+      <li><a href="/en/sepa-reject-codes/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction not allowed on this account</span></a></li>
+      <li><a href="/en/sepa-reject-codes/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Incorrect operation code or format</span></a></li>
     </ul>
   </div>
 </div>
@@ -523,7 +533,7 @@ In a B2B direct debit (SDD B2B), AC13 has another meaning (CFONB 31): the debtor
           
           <div class="aside-row">
             <span class="aside-key">CFONB code</span>
-            <span class="aside-val">15</span>
+            <span class="aside-val">31</span>
           </div>
           <div class="aside-row">
             <span class="aside-key">Retry</span>

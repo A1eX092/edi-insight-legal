@@ -209,6 +209,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -472,11 +482,11 @@
         <span class="hub-code">AC03</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Empfängerkonto nicht vorhanden</div>
-      <div class="hub-desc">Das angegebene Empfängerkonto existiert nicht oder wird von der Bank…</div>
+      <div class="hub-title">Ungültige Kontodaten des Empfängers</div>
+      <div class="hub-desc">Die Kontodaten des Empfängers sind ungültig: Die IBAN des Empfängers…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 13</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 12</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AC04/" data-fam="SCT Reject/Return">
@@ -508,11 +518,11 @@
         <span class="hub-code">AC13</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Belastungskonto geschlossen</div>
-      <div class="hub-desc">Das Konto des Auftraggebers, über das die Zahlung eingereicht wurde,…</div>
+      <div class="hub-title">Verbraucherkonto bei Firmenlastschrift</div>
+      <div class="hub-desc">Das Konto des Zahlungspflichtigen ist ein Verbraucherkonto: Es kann nicht…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span><span class="badge badge-family" style="font-size:11px">SDD Core/B2B</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 15</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 31</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AG01/" data-fam="SCT Reject/Return">
@@ -520,11 +530,11 @@
         <span class="hub-code">AG01</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Transaktion nicht erlaubt</div>
-      <div class="hub-desc">Die Zahlung ist im aktuellen Verarbeitungskontext nicht zulässig.</div>
+      <div class="hub-title">Vorgang auf diesem Konto nicht zulässig</div>
+      <div class="hub-desc">Aus regulatorischen Gründen lässt dieses Konto diese Art von Vorgang…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 99</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AG02/" data-fam="SCT Reject/Return">
@@ -532,11 +542,11 @@
         <span class="hub-code">AG02</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Zahlung nicht autorisiert</div>
-      <div class="hub-desc">Für die Ausführung der Zahlung liegt nicht die erforderliche Autorisierung…</div>
+      <div class="hub-title">Falscher Geschäftsvorfallcode oder falsches Format</div>
+      <div class="hub-desc">Der angegebene Geschäftsvorfallcode ist falsch, oder das Dateiformat ist ungültig.</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 63</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 52</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AG09/" data-fam="SCT Reject/Return">
@@ -544,11 +554,11 @@
         <span class="hub-code">AG09</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Technischer Fehler</div>
-      <div class="hub-desc">Die Zahlung ist aus einem allgemeinen technischen Grund fehlgeschlagen.</div>
+      <div class="hub-title">Ursprüngliche Zahlung nicht erhalten</div>
+      <div class="hub-desc">Die Bank des Empfängers hat die ursprüngliche Zahlung nicht erhalten,…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 64</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 25</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AG10/" data-fam="SCT Reject/Return">
@@ -556,11 +566,11 @@
         <span class="hub-code">AG10</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Technischer Fehler</div>
-      <div class="hub-desc">Die Rückweisung beruht auf einer nicht näher beschriebenen technischen Störung.</div>
+      <div class="hub-title">Teilnehmer ausgesetzt</div>
+      <div class="hub-desc">Einer der Beteiligten ist vorübergehend vom Echtzeit-Clearingsystem ausgesetzt.</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 65</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 26</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AG11/" data-fam="SCT Reject/Return">
@@ -568,11 +578,11 @@
         <span class="hub-code">AG11</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Technischer Fehler</div>
-      <div class="hub-desc">Das System hat die Zahlung aus einem allgemeinen technischen Grund…</div>
+      <div class="hub-title">Bank des Empfängers ausgesetzt</div>
+      <div class="hub-desc">Die Bank des Empfängers ist vorübergehend vom Echtzeit-Clearingsystem ausgesetzt.</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 66</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 27</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AM02/" data-fam="SCT Reject/Return">
@@ -580,11 +590,11 @@
         <span class="hub-code">AM02</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Ungültiger Betrag</div>
-      <div class="hub-desc">Der übermittelte Betrag ist im Kontext der Zahlung nicht zulässig.</div>
+      <div class="hub-title">Betrag nicht zulässig</div>
+      <div class="hub-desc">Der Überweisungsbetrag übersteigt den zulässigen Betrag: Der Vorgang kann nicht…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 67</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 28</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AM04/" data-fam="SCT Reject/Return">
@@ -604,11 +614,11 @@
         <span class="hub-code">AM05</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Doppeleinreichung erkannt</div>
-      <div class="hub-desc">Die Bank geht davon aus, dass die Zahlung bereits übermittelt…</div>
+      <div class="hub-title">Doppelter Vorgang</div>
+      <div class="hub-desc">Der Vorgang wurde doppelt eingereicht.</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 21</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 64</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/AM09/" data-fam="SCT Reject/Return">
@@ -616,11 +626,11 @@
         <span class="hub-code">AM09</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Ungültiger Betrag</div>
-      <div class="hub-desc">Der Betrag der Zahlung entspricht nicht den erwarteten Prüfungen.</div>
+      <div class="hub-title">Falscher ursprünglicher Betrag</div>
+      <div class="hub-desc">Der Auftraggeber hat die Überweisung mit einem falschen Betrag ausgeführt.</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 68</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 73</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/BE01/" data-fam="SCT Reject/Return">
@@ -628,11 +638,11 @@
         <span class="hub-code">BE01</span>
         <span class="badge badge-warning" style="font-size:11px">Warnung</span>
       </div>
-      <div class="hub-title">Abweichung beim Kontoinhaber</div>
-      <div class="hub-desc">Der Name des Kontoinhabers oder die dem Konto zugeordnete Identität…</div>
+      <div class="hub-title">Name des Empfängers stimmt nicht überein</div>
+      <div class="hub-desc">Der Name des Empfängers fehlt oder stimmt nicht mit den…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 22</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 16</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/ED05/" data-fam="SCT Reject/Return">
@@ -688,11 +698,11 @@
         <span class="hub-code">RR01</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Regulatorische Sperre</div>
-      <div class="hub-desc">Die Zahlung wurde aus Compliance-Gründen oder aufgrund regulatorischer Vorgaben gesperrt.</div>
+      <div class="hub-title">Konto oder Kennung des Auftraggebers fehlt</div>
+      <div class="hub-desc">Die Kontonummer oder die Kennung des Auftraggebers fehlt, obwohl die…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 23</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/RR02/" data-fam="SCT Reject/Return">
@@ -700,11 +710,11 @@
         <span class="hub-code">RR02</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Regulatorische Rückweisung</div>
-      <div class="hub-desc">Die Zahlung wurde aus einem nicht näher beschriebenen regulatorischen Grund…</div>
+      <div class="hub-title">Name oder Adresse des Auftraggebers fehlt</div>
+      <div class="hub-desc">Name oder Adresse des Auftraggebers fehlen oder liegen in einem…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 24</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/RR03/" data-fam="SCT Reject/Return">
@@ -712,11 +722,11 @@
         <span class="hub-code">RR03</span>
         <span class="badge badge-blocking" style="font-size:11px">Fehler</span>
       </div>
-      <div class="hub-title">Regulatorische Beschränkung</div>
-      <div class="hub-desc">Die Zahlung konnte aufgrund einer regulatorischen Prüfung nicht ausgeführt werden.</div>
+      <div class="hub-title">Name oder Adresse des Empfängers fehlt</div>
+      <div class="hub-desc">Name oder Adresse des Empfängers fehlen oder liegen in einem…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 25</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
       </div>
     </a>
 <a class="hub-card" href="/de/sepa-rueckweisungscodes/TM01/" data-fam="SCT Reject/Return">

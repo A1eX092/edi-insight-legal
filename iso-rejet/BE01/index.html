@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Code rejet SEPA BE01 — Incohérence sur le titulaire | EDI Insight</title>
-<meta name="description" content="Rejet SEPA BE01 (Incohérence sur le titulaire) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<title>Code rejet SEPA BE01 — Nom du destinataire incohérent | EDI Insight</title>
+<meta name="description" content="Rejet SEPA BE01 (Nom du destinataire incohérent) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <link rel="canonical" href="https://ediinsight.app/iso-rejet/BE01/">
 <!--langalt fr=https://ediinsight.app/iso-rejet/BE01/ en=https://ediinsight.app/en/sepa-reject-codes/BE01/ de=https://ediinsight.app/de/sepa-rueckweisungscodes/BE01/-->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,18 +13,18 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EDI Insight">
 <meta property="og:url" content="https://ediinsight.app/iso-rejet/BE01/">
-<meta property="og:title" content="Code rejet SEPA BE01 — Incohérence sur le titulaire | EDI Insight">
-<meta property="og:description" content="Rejet SEPA BE01 (Incohérence sur le titulaire) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta property="og:title" content="Code rejet SEPA BE01 — Nom du destinataire incohérent | EDI Insight">
+<meta property="og:description" content="Rejet SEPA BE01 (Nom du destinataire incohérent) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <meta property="og:image" content="https://ediinsight.app/og-image.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Code rejet SEPA BE01 — Incohérence sur le titulaire | EDI Insight">
-<meta name="twitter:description" content="Rejet SEPA BE01 (Incohérence sur le titulaire) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
+<meta name="twitter:title" content="Code rejet SEPA BE01 — Nom du destinataire incohérent | EDI Insight">
+<meta name="twitter:description" content="Rejet SEPA BE01 (Nom du destinataire incohérent) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Code rejet SEPA BE01 — Incohérence sur le titulaire | EDI Insight",
-  "description": "Rejet SEPA BE01 (Incohérence sur le titulaire) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
+  "name": "Code rejet SEPA BE01 — Nom du destinataire incohérent | EDI Insight",
+  "description": "Rejet SEPA BE01 (Nom du destinataire incohérent) : pourquoi ce rejet arrive, quoi vérifier et comment régulariser. Causes et marche à suivre dans EDI Insight, 3 résolutions offertes.",
   "url": "https://ediinsight.app/iso-rejet/BE01/",
   "publisher": {"@type":"Organization","name":"EDI Insight","url":"https://ediinsight.app"}
 }
@@ -206,6 +206,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -428,11 +438,11 @@
     <header class="ref-head">
       <p class="ref-kicker">Code rejet SEPA / ISO 20022</p>
       <h1 class="ref-code mono">BE01</h1>
-      <p class="ref-label">INCOHERENCE TITULAIRE</p>
+      <p class="ref-label">DESTINATAIRE NON RECONNU</p>
       <div class="badge-row">
         <span class="badge badge-warning">Avertissement</span>
         <span class="badge badge-family">SCT Reject/Return</span>
-        <span class="badge badge-cfonb">CFONB 22</span>
+        <span class="badge badge-cfonb">CFONB 16</span>
       </div>
     </header>
 
@@ -443,11 +453,34 @@
         <div class="ref-section">
           <div class="ref-section-title">Signification</div>
           <div class="ref-section-box">
-            <p class="ref-desc" style="margin-bottom:18px">Le nom du titulaire ou l&#39;identité associée au compte ne correspond pas aux contrôles attendus.</p>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Incohérence sur le titulaire du compte.
-S&#39;applique au rejet (Reject) et au retour (Return).</p>
+            <p class="ref-desc" style="margin-bottom:18px">Le nom du destinataire n&#39;est pas précisé ou ne correspond pas aux coordonnées bancaires.</p>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">Le nom du destinataire n&#39;est pas précisé ou ne correspond pas aux coordonnées bancaires.
+Motif des virements internationaux (non SEPA) dans la liste interbancaire du CFONB (juin 2026).</p>
           </div>
         </div>
+
+        
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que dit le code</h2>
+          <div class="ref-section-box ref-prose"><ul><li><strong>Définition ISO :</strong> BE01 porte le nom « InconsistentWithEndCustomer ». L'identification du client final ne correspond pas au numéro de compte associé. Il s'appelait autrefois « CreditorConsistency ».</li><li><strong>Code CFONB :</strong> 16, « DESTINATAIRE NON RECONNU ». Le nom du destinataire n'est pas précisé, ou ne correspond pas aux coordonnées bancaires.</li><li><strong>Où il s'applique :</strong> le CFONB le classe dans les motifs des <strong>virements internationaux (non SEPA)</strong>. Il n'apparaît ni dans les tableaux du virement SEPA, ni dans ceux du prélèvement, ni dans les guides de l'EPC.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Le lien avec la vérification du bénéficiaire (VoP)</h2>
+          <div class="ref-section-box ref-prose"><p>Le règlement (UE) n° 260/2012, modifié par le règlement (UE) 2024/886, impose une vérification du bénéficiaire avant chaque virement (article 5 quater) :</p><ul><li><strong>Qui et quand :</strong> la banque du payeur la propose quel que soit le canal. Elle la fait juste après la saisie des informations sur le bénéficiaire, avant que le payeur autorise le virement.</li><li><strong>Comment :</strong> la banque du bénéficiaire vérifie que l'IBAN et le nom concordent. Pour une personne morale, elle peut aussi vérifier un numéro fiscal, un identifiant unique européen ou un LEI.<ul><li>Si les deux concordent presque, le payeur voit le nom réellement associé au compte.</li><li>S'ils ne concordent pas, il est averti que les fonds pourraient partir vers un compte qui n'appartient pas au bénéficiaire prévu.</li></ul></li><li><strong>Ce qui reste possible :</strong> le payeur peut tout de même autoriser le virement.</li><li><strong>Dates :</strong> au plus tard le 9 octobre 2025 pour les banques de la zone euro, et le 9 juillet 2027 pour celles des autres États membres.</li></ul><p><strong>Ce que ça change :</strong> la vérification détecte <strong>avant l'envoi</strong> l'incohérence entre le nom et le compte que BE01 signale <strong>après coup</strong>. Pour les virements en euros soumis à cette vérification, ce type de rejet devrait donc se raréfier. Le CFONB range aujourd'hui BE01 parmi les motifs des virements internationaux : c'est là que le code reste le plus utile.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Le piège des remises de fichiers</h2>
+          <div class="ref-section-box ref-prose"><p>Une entreprise, c'est-à-dire un client qui n'est pas consommateur, peut <strong>renoncer</strong> à la vérification pour ses ordres groupés, par exemple un fichier pain.001. Elle peut revenir sur ce choix à tout moment, et sa banque doit l'informer des conséquences sur sa responsabilité (article 5 quater, paragraphes 6 et 7). Sans vérification, seule la qualité du référentiel de tiers protège l'entreprise.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que vous pouvez faire en cas de BE01</h2>
+          <div class="ref-section-box ref-prose"><ul><li>Vérifiez auprès du bénéficiaire le nom exact du titulaire du compte, c'est-à-dire sa raison sociale telle que sa banque la connaît.</li><li>Corrigez votre référentiel de tiers avant de réémettre.</li><li>Pour un virement international, vérifiez aussi les données attendues par le pays de destination. Le guide « Virements internationaux » de l'app les détaille, pays par pays.</li></ul></div>
+        </section>
+        <section class="ref-section">
+          <div class="ref-section-box ref-sources"><strong>Sources officielles</strong>
+            <ul><li>CFONB, Liste interbancaire des délais et des codes de motifs de rejet, retour et autres exceptions, version 8.0, juin 2026</li><li>Règlement (UE) n° 260/2012 modifié par le règlement (UE) 2024/886, article 5 quater (vérification du bénéficiaire)</li></ul>
+          </div>
+        </section>
 
         <!-- CAUSES — FLOUTÉES -->
         
@@ -492,11 +525,11 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
   <div class="ref-section-box">
     <ul class="related-list">
       <li><a href="/iso-rejet/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">IBAN invalide ou inexploitable</span></a></li>
-      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Compte bénéficiaire inexistant</span></a></li>
+      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Coordonnées du bénéficiaire invalides</span></a></li>
       <li><a href="/iso-rejet/AC04/"><span class="rel-code">AC04</span><span class="rel-desc">Compte bénéficiaire clôturé</span></a></li>
       <li><a href="/iso-rejet/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Compte sous opposition ou bloqué</span></a></li>
-      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte débiteur clôturé</span></a></li>
-      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction interdite</span></a></li>
+      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte de consommateur en prélèvement interentreprises</span></a></li>
+      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Opération non admise sur ce compte</span></a></li>
     </ul>
   </div>
 </div>
@@ -521,7 +554,7 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
           
           <div class="aside-row">
             <span class="aside-key">Code CFONB</span>
-            <span class="aside-val">22</span>
+            <span class="aside-val">16</span>
           </div>
           <div class="aside-row">
             <span class="aside-key">Rejeu</span>

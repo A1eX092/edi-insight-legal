@@ -36,6 +36,8 @@ const RUECKGABE_BY_ISO = new Map(RUECKGABE.rows.flatMap(r => r.iso.map(c => [c, 
 const GVC = require('./data/gvc-codes.de.js');
 // EN — codes de retour ACH américains et leur correspondance ISO selon Nacha.
 const ACH = require('./data/ach-return-codes.en.js');
+/** Fiches de rejet enrichies (FR), lot 1 validé le 02/12/2026 — voir data/fiches-enrichies.fr.js. */
+const FICHES_ENRICHIES = require('./data/fiches-enrichies.fr.js');
 const ACH_BY_ISO = new Map();
 for (const [kind, list] of [['returns', ACH.returns], ['changes', ACH.changes]]) {
   for (const r of list) {
@@ -495,6 +497,16 @@ const SHARED_CSS = `
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -1098,6 +1110,7 @@ ${c.sdd ? `
           </div>
         </div>
 ` : ''}
+        ${lang === 'fr' && FICHES_ENRICHIES[c.isoCode] ? enrichedSections(FICHES_ENRICHIES[c.isoCode]) : ''}
         <!-- CAUSES — FLOUTÉES -->
         ${lockedSection(S.causes, lockedFillerList(lang), lang, 'iso', c.isoCode)}
 
@@ -1150,6 +1163,24 @@ ${FOOTER(lang)}
 ${ANALYTICS}
 </body>
 </html>`;
+}
+
+/**
+ * Bloc public des fiches enrichies : un titre h2 par rubrique, puis les sources.
+ * Le HTML vient de data/fiches-enrichies.fr.js (déjà échappé à la conversion).
+ */
+function enrichedSections(f) {
+  return f.sections.map(s => `
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">${esc(s.h)}</h2>
+          <div class="ref-section-box ref-prose">${s.html}</div>
+        </section>`).join('') + `
+        <section class="ref-section">
+          <div class="ref-section-box ref-sources"><strong>Sources officielles</strong>
+            <ul>${f.sources.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
+        </section>
+`;
 }
 
 // ══════════════════════════════════════════════════════════════════════════

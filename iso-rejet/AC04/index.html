@@ -209,6 +209,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -464,6 +474,37 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
           </div>
         </div>
 
+        
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Où vous le rencontrez</h2>
+          <div class="ref-section-box ref-prose"><ul><li><strong>Virement SEPA :</strong> AC04 arrive en <strong>retour</strong> (Return). Votre virement a été réglé, puis la banque du bénéficiaire vous renvoie les fonds.</li><li><strong>Virement SEPA instantané :</strong> c'est un <strong>rejet</strong> immédiat, avant tout règlement. AC04 sert aussi à refuser une demande de retour de fonds (Recall ou RFRO).</li><li><strong>Prélèvement SEPA, Core et B2B :</strong> AC04 peut être un <strong>rejet</strong> avant la date de règlement, ou un <strong>retour</strong> après.</li><li><strong>Dans le relevé d'opérations camt.054 :</strong> le motif se lit dans <code>RtrInf/Rsn/Cd</code>. Un prélèvement impayé est reconnaissable à son code opération <code>PMNT/IDDT/UPDD</code>.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que dit le code</h2>
+          <div class="ref-section-box ref-prose"><p>Code CFONB 14, « CPTE SOLDE CLOTURE VIRE ». Le titulaire a soldé son compte, ou le compte a été clôturé ou transféré dans une autre agence de la même banque ou du même groupe.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">La cause habituelle</h2>
+          <div class="ref-section-box ref-prose"><p>Le titulaire a fermé ce compte depuis la dernière opération que vous lui avez adressée. Il ne s'agit donc pas d'une erreur de saisie : l'IBAN était bon, mais il n'est plus utilisé.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Ce que vous pouvez faire</h2>
+          <div class="ref-section-box ref-prose"><ul><li>Demandez ses nouvelles coordonnées au bénéficiaire (virement) ou au débiteur (prélèvement).</li><li>Ne réémettez pas sur le même IBAN : le résultat sera identique.</li><li>Pour un prélèvement, le nouvel IBAN se reporte dans le mandat par une modification de mandat, que prévoient les règles SEPA.</li></ul></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Délai à connaître</h2>
+          <div class="ref-section-box ref-prose"><p>En prélèvement Core, la banque du débiteur peut faire un retour de sa propre initiative jusqu'à 5 jours ouvrés bancaires après la date de règlement. Un AC04 peut donc arriver quelques jours après l'échéance.</p></div>
+        </section>
+        <section class="ref-section ref-guide">
+          <h2 class="ref-section-title">Point d&#39;attention</h2>
+          <div class="ref-section-box ref-prose"><p>Dans certains pays SEPA, la protection des données interdit à la banque d'utiliser AC04. Elle envoie alors MS03 (« raison non communiquée ») à la place. Un MS03 peut donc cacher un compte clos.</p></div>
+        </section>
+        <section class="ref-section">
+          <div class="ref-section-box ref-sources"><strong>Sources officielles</strong>
+            <ul><li>CFONB, Guide d&#39;utilisation ISO 20022, relevés d&#39;opérations camt.054, v1.4, novembre 2022</li><li>CFONB, Liste interbancaire des codes motifs de rejet/retour et autres exceptions, brochure clientèle, version 9, décembre 2019</li><li>CFONB, Brochure Prélèvement SEPA Core, V8.0, juin 2021</li></ul>
+          </div>
+        </section>
+
         <!-- CAUSES — FLOUTÉES -->
         
 <div class="locked-section" aria-label="Causes fréquentes">
@@ -507,11 +548,11 @@ S&#39;applique au rejet (Reject) et au retour (Return).</p>
   <div class="ref-section-box">
     <ul class="related-list">
       <li><a href="/iso-rejet/AC01/"><span class="rel-code">AC01</span><span class="rel-desc">IBAN invalide ou inexploitable</span></a></li>
-      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Compte bénéficiaire inexistant</span></a></li>
+      <li><a href="/iso-rejet/AC03/"><span class="rel-code">AC03</span><span class="rel-desc">Coordonnées du bénéficiaire invalides</span></a></li>
       <li><a href="/iso-rejet/AC06/"><span class="rel-code">AC06</span><span class="rel-desc">Compte sous opposition ou bloqué</span></a></li>
-      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte débiteur clôturé</span></a></li>
-      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Transaction interdite</span></a></li>
-      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Opération non autorisée</span></a></li>
+      <li><a href="/iso-rejet/AC13/"><span class="rel-code">AC13</span><span class="rel-desc">Compte de consommateur en prélèvement interentreprises</span></a></li>
+      <li><a href="/iso-rejet/AG01/"><span class="rel-code">AG01</span><span class="rel-desc">Opération non admise sur ce compte</span></a></li>
+      <li><a href="/iso-rejet/AG02/"><span class="rel-code">AG02</span><span class="rel-desc">Code opération ou format incorrect</span></a></li>
     </ul>
   </div>
 </div>

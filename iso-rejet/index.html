@@ -209,6 +209,16 @@
   .ref-section-box{background:var(--surface);border:1px solid var(--border);
     border-radius:14px;padding:22px}
   .ref-desc{font-size:16px;color:var(--text);line-height:1.7}
+  .ref-guide h2.ref-section-title{margin:0 0 10px}
+  .ref-prose{font-size:15px;color:var(--text);line-height:1.75}
+  .ref-prose p{margin:0 0 12px}.ref-prose p:last-child{margin-bottom:0}
+  .ref-prose ul{margin:0 0 12px;padding-left:20px}.ref-prose ul:last-child{margin-bottom:0}
+  .ref-prose li,.ref-sources li{display:block;position:relative;padding-left:16px;margin:0;font-size:inherit;line-height:inherit}
+  .ref-prose li::before,.ref-sources li::before{position:absolute;left:0;top:.7em;margin:0}
+  .ref-prose ul ul{margin:8px 0 0}
+  .ref-prose code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+  .ref-sources{font-size:13px;color:var(--muted);line-height:1.6}
+  .ref-sources ul{margin:6px 0 0;padding-left:18px}
   /* LOCKED SECTIONS */
   .locked-section{position:relative;margin-bottom:28px}
   .locked-content{filter:blur(5px);user-select:none;pointer-events:none;
@@ -471,11 +481,11 @@
         <span class="hub-code">AC03</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Compte bénéficiaire inexistant</div>
-      <div class="hub-desc">Le compte bénéficiaire indiqué n&#39;existe pas ou n&#39;est pas reconnu…</div>
+      <div class="hub-title">Coordonnées du bénéficiaire invalides</div>
+      <div class="hub-desc">Les coordonnées du compte du bénéficiaire sont invalides : l&#39;IBAN…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 13</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 12</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AC04/" data-fam="SCT Reject/Return">
@@ -507,11 +517,11 @@
         <span class="hub-code">AC13</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Compte débiteur clôturé</div>
-      <div class="hub-desc">Le compte du donneur d&#39;ordre utilisé pour émettre l&#39;opération n&#39;est…</div>
+      <div class="hub-title">Compte de consommateur en prélèvement interentreprises</div>
+      <div class="hub-desc">Le compte du débiteur est un compte de consommateur :…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span><span class="badge badge-family" style="font-size:11px">SDD Core/B2B</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 15</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 31</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AG01/" data-fam="SCT Reject/Return">
@@ -519,11 +529,11 @@
         <span class="hub-code">AG01</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Transaction interdite</div>
-      <div class="hub-desc">L&#39;opération n&#39;est pas autorisée dans le contexte de traitement actuel.</div>
+      <div class="hub-title">Opération non admise sur ce compte</div>
+      <div class="hub-desc">Pour des raisons réglementaires, ce compte n&#39;admet pas ce type…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 99</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AG02/" data-fam="SCT Reject/Return">
@@ -531,11 +541,11 @@
         <span class="hub-code">AG02</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Opération non autorisée</div>
-      <div class="hub-desc">L&#39;opération ne dispose pas de l&#39;autorisation nécessaire pour être exécutée.</div>
+      <div class="hub-title">Code opération ou format incorrect</div>
+      <div class="hub-desc">Le code opération indiqué est incorrect, ou le format du…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 63</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 52</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AG09/" data-fam="SCT Reject/Return">
@@ -543,11 +553,11 @@
         <span class="hub-code">AG09</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Erreur technique</div>
-      <div class="hub-desc">L&#39;opération a échoué pour un motif technique générique.</div>
+      <div class="hub-title">Paiement d&#39;origine non reçu</div>
+      <div class="hub-desc">La banque du bénéficiaire n&#39;a pas reçu le paiement d&#39;origine,…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 64</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 25</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AG10/" data-fam="SCT Reject/Return">
@@ -555,11 +565,11 @@
         <span class="hub-code">AG10</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Erreur technique</div>
-      <div class="hub-desc">Le rejet est lié à un incident technique non détaillé.</div>
+      <div class="hub-title">Intervenant suspendu</div>
+      <div class="hub-desc">L&#39;un des intervenants est suspendu temporairement du système d&#39;échange en…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 65</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 26</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AG11/" data-fam="SCT Reject/Return">
@@ -567,11 +577,11 @@
         <span class="hub-code">AG11</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Erreur technique</div>
-      <div class="hub-desc">Le système a rejeté l&#39;opération pour un motif technique générique.</div>
+      <div class="hub-title">Banque du bénéficiaire suspendue</div>
+      <div class="hub-desc">La banque du bénéficiaire est suspendue temporairement du système d&#39;échange…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 66</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 27</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AM02/" data-fam="SCT Reject/Return">
@@ -579,11 +589,11 @@
         <span class="hub-code">AM02</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Montant invalide</div>
-      <div class="hub-desc">Le montant transmis n&#39;est pas acceptable dans le contexte du…</div>
+      <div class="hub-title">Montant non autorisé</div>
+      <div class="hub-desc">Le montant du virement excède le montant autorisé : l&#39;opération…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 67</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 28</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AM04/" data-fam="SCT Reject/Return">
@@ -603,11 +613,11 @@
         <span class="hub-code">AM05</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Doublon détecté</div>
-      <div class="hub-desc">La banque considère que l&#39;opération a déjà été transmise ou…</div>
+      <div class="hub-title">Opération dupliquée</div>
+      <div class="hub-desc">L&#39;opération a été émise en double.</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 21</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 64</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/AM09/" data-fam="SCT Reject/Return">
@@ -615,11 +625,11 @@
         <span class="hub-code">AM09</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Montant invalide</div>
-      <div class="hub-desc">Le montant de l&#39;opération n&#39;est pas conforme aux contrôles attendus.</div>
+      <div class="hub-title">Montant d&#39;origine erroné</div>
+      <div class="hub-desc">Le donneur d&#39;ordre a émis le virement pour un mauvais…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 68</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 73</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/BE01/" data-fam="SCT Reject/Return">
@@ -627,11 +637,11 @@
         <span class="hub-code">BE01</span>
         <span class="badge badge-warning" style="font-size:11px">Avertissement</span>
       </div>
-      <div class="hub-title">Incohérence sur le titulaire</div>
-      <div class="hub-desc">Le nom du titulaire ou l&#39;identité associée au compte ne…</div>
+      <div class="hub-title">Nom du destinataire incohérent</div>
+      <div class="hub-desc">Le nom du destinataire n&#39;est pas précisé ou ne correspond…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 22</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 16</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/ED05/" data-fam="SCT Reject/Return">
@@ -687,11 +697,11 @@
         <span class="hub-code">RR01</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Blocage réglementaire</div>
-      <div class="hub-desc">L&#39;opération a été bloquée pour un motif de conformité ou…</div>
+      <div class="hub-title">Compte ou identifiant du donneur d&#39;ordre manquant</div>
+      <div class="hub-desc">Le numéro de compte ou l&#39;identification du donneur d&#39;ordre est…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 23</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/RR02/" data-fam="SCT Reject/Return">
@@ -699,11 +709,11 @@
         <span class="hub-code">RR02</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Rejet réglementaire</div>
-      <div class="hub-desc">L&#39;opération a été rejetée pour un motif réglementaire non détaillé.</div>
+      <div class="hub-title">Nom ou adresse du donneur d&#39;ordre manquant</div>
+      <div class="hub-desc">Le nom ou l&#39;adresse du donneur d&#39;ordre est absent ou…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 24</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/RR03/" data-fam="SCT Reject/Return">
@@ -711,11 +721,11 @@
         <span class="hub-code">RR03</span>
         <span class="badge badge-blocking" style="font-size:11px">Erreur</span>
       </div>
-      <div class="hub-title">Restriction réglementaire</div>
-      <div class="hub-desc">L&#39;opération n&#39;a pas pu être exécutée en raison d&#39;un contrôle…</div>
+      <div class="hub-title">Nom ou adresse du bénéficiaire manquant</div>
+      <div class="hub-desc">Le nom ou l&#39;adresse du bénéficiaire est absent ou dans…</div>
       <div class="hub-badges">
         <span class="badge badge-family" style="font-size:11px">SCT Reject/Return</span>
-        <span class="badge badge-cfonb" style="font-size:11px">CFONB 25</span>
+        <span class="badge badge-cfonb" style="font-size:11px">CFONB 62</span>
       </div>
     </a>
 <a class="hub-card" href="/iso-rejet/TM01/" data-fam="SCT Reject/Return">
