@@ -269,8 +269,8 @@ module.exports = [
       },
       {
         h2: "25,6 % et non 26,1 % : le point que beaucoup de sites n'ont pas corrigé",
-        html: `<p>Une trajectoire de hausse annoncée devait porter le taux des activités libérales non réglementées à <b>26,1 %</b> en 2026.</p>
-<p>Ce palier n'a pas été appliqué. Le décret n° 2025-943 du 8 septembre 2025, qui modifie l'article D. 613-4 du code de la sécurité sociale, a fixé le taux à <b>25,6 %</b> pour les périodes courant à compter du 1er janvier 2026.</p>
+        html: `<p>La trajectoire de hausse prévue par la loi de financement de la sécurité sociale pour 2024 devait porter le taux des activités libérales non réglementées à <b>26,1 %</b> en 2026.</p>
+<p>Ce palier n'a pas été appliqué. Le décret n° 2025-943 du 8 septembre 2025, qui modifie l'article D. 613-4 du code de la sécurité sociale, l'a plafonné à <b>25,6 %</b> pour les périodes courant à compter du 1er janvier 2026.</p>
 <p>Le taux applicable est donc bien 25,6 %. Si vous lisez 26,1 % quelque part, la page n'a pas été mise à jour.</p>`,
       },
       {
@@ -330,7 +330,7 @@ module.exports = [
 <p>Chaque taux affiché porte sa référence officielle et sa date de vérification, consultables dans l'application. Aucune règle fiscale n'est générée par une IA : elles sont écrites à la main.</p>`,
     faq: [
       { q: 'Les cotisations se calculent-elles sur le bénéfice ?', a: "Non. Sur le chiffre d'affaires encaissé, sans aucune déduction de charges. C'est la règle du régime micro." },
-      { q: 'Le taux BNC est-il de 25,6 % ou de 26,1 % en 2026 ?', a: "25,6 %. Le palier à 26,1 % annoncé n'a pas été appliqué : le décret n° 2025-943 du 8 septembre 2025 a fixé le taux à 25,6 % pour les périodes courant à compter du 1er janvier 2026." },
+      { q: 'Le taux BNC est-il de 25,6 % ou de 26,1 % en 2026 ?', a: "25,6 %. Le palier à 26,1 % prévu par la LFSS 2024 a été plafonné par le décret n° 2025-943 du 8 septembre 2025 pour les périodes courant à compter du 1er janvier 2026." },
       { q: 'Le versement libératoire est-il intéressant ?', a: "Il dépend de votre imposition. Si votre foyer n'est pas imposable, il vous fait payer un impôt que vous ne devriez pas. Il est soumis à une condition de revenu fiscal de référence." },
       { q: "J'ai créé mon activité en juin 2026, quel taux d'ACRE ?", a: "50 %, puisque le critère est la date de création et qu'elle est antérieure au 1er juillet 2026. Vous le conservez jusqu'au terme de votre exonération, même sur les trimestres de 2027." },
       { q: "Dois-je déclarer si je n'ai rien encaissé ?", a: "Oui. La déclaration à zéro est obligatoire, sous peine de pénalité." },
