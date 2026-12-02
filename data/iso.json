@@ -71,9 +71,8 @@
   {
     "isoCode": "AC13",
     "standardLabel": "PAS D'AUTORISATION",
-    "family": "SCT Reject/Return",
+    "family": "SDD Core/B2B",
     "families": [
-      "SCT Reject/Return",
       "SDD Core/B2B"
     ],
     "usageRules": "Le compte du débiteur est un compte de consommateur.\nS'applique au rejet (Reject) et au retour (Return), en prélèvement SEPA interentreprises uniquement.",

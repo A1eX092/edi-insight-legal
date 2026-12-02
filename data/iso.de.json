@@ -71,9 +71,8 @@
   {
     "isoCode": "AC13",
     "standardLabel": "Verbraucherkonto bei Firmenlastschrift",
-    "family": "SCT Reject/Return",
+    "family": "SDD Core/B2B",
     "families": [
-      "SCT Reject/Return",
       "SDD Core/B2B"
     ],
     "usageRules": "Das Konto des Zahlungspflichtigen ist ein Verbraucherkonto.\nGilt für Rückweisungen (Reject) und Rückgaben (Return), nur bei SEPA-Firmenlastschriften.",

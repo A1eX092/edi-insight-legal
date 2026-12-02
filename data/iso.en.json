@@ -71,9 +71,8 @@
   {
     "isoCode": "AC13",
     "standardLabel": "Consumer account in a B2B direct debit",
-    "family": "SCT Reject/Return",
+    "family": "SDD Core/B2B",
     "families": [
-      "SCT Reject/Return",
       "SDD Core/B2B"
     ],
     "usageRules": "The debtor's account is a consumer account.\nApplies to rejects and returns, for SEPA B2B direct debits only.",
