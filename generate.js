@@ -116,6 +116,20 @@ const altIso   = code => ({
 });
 
 /**
+ * Fiches de codes gardées dans l'index de Google (décision du 02/12/2026, voir
+ * data/index-keep.js). Les autres fiches de codes sont en « noindex, follow »,
+ * hors sitemap, et ne sont plus citées dans les hreflang : un hreflang vers une
+ * page en noindex est ignoré par Google.
+ */
+const INDEX_KEEP = require('./data/index-keep.js');
+const codeIndexed = rel => INDEX_KEEP.has(rel);
+/** Groupe hreflang réduit aux traductions indexées ; rien s'il en reste moins de deux. */
+function indexedAlt(alt) {
+  const kept = Object.fromEntries(Object.entries(alt).filter(([, rel]) => codeIndexed(rel)));
+  return Object.keys(kept).length >= 2 ? kept : undefined;
+}
+
+/**
  * Libellés d'interface des pages générées.
  *
  * Ne sont PAS traduits : les codes eux-mêmes, les noms de famille SEPA
@@ -297,6 +311,8 @@ function write(filePath, html) {
 function localizeLangSwitch(html) {
   const alt = {};
   for (const m of html.matchAll(/<link rel="alternate" hreflang="(fr|en|de)" href="([^"]+)">/g)) alt[m[1]] = m[2];
+  const menu = html.match(/<!--langalt ([^>]*)-->/);
+  if (menu) for (const m of menu[1].matchAll(/(fr|en|de)=(\S+)/g)) alt[m[1]] = m[2];
   if (!Object.keys(alt).length) return html;
   return html.replace(/<details class="langdrop">[\s\S]*?<\/details>/, menu =>
     menu.replace(/<a href="[^"]*" hreflang="(fr|en|de)"/g,
@@ -765,12 +781,18 @@ const ANALYTICS = `<script data-goatcounter="https://ediinsight-app.goatcounter.
 
 // ── Shared head builder ───────────────────────────────────────────────────
 
-function head({ title, desc, canonical, ogTitle, lang = 'fr', alt, paywalled = false, article = null }) {
+function head({ title, desc, canonical, ogTitle, lang = 'fr', alt, paywalled = false, article = null, noindex = false, menuAlt = null }) {
   // hreflang : indispensable pour que Google comprenne que /en/… est la
   // TRADUCTION de la page française, et non un doublon à pénaliser.
   const hreflang = !alt ? '' : Object.keys(alt)
     .map(l => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${alt[l]}">`).join('')
-    + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${alt.fr}">`;
+    + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${alt.fr ?? Object.values(alt)[0]}">`;
+  // Menu de langue : il pointe vers toutes les traductions, même hors index
+  // (lu par localizeLangSwitch ; un commentaire HTML est ignoré par Google).
+  const langMenu = menuAlt
+    ? `\n<!--langalt ${Object.keys(menuAlt).map(l => `${l}=${SITE}${menuAlt[l]}`).join(' ')}-->`
+    : '';
+  const robots = noindex ? '\n<meta name="robots" content="noindex, follow">' : '';
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -778,7 +800,7 @@ function head({ title, desc, canonical, ogTitle, lang = 'fr', alt, paywalled = f
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}">${hreflang}
+<link rel="canonical" href="${canonical}">${hreflang}${robots}${langMenu}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -919,8 +941,10 @@ function ebicsPage(c, lang = 'fr') {
     ['EBICS', c.ebics_version.join(' / ')],
   ];
 
+  const relEbics = PATHS[lang].ebics + c.code + '/';
   return head({ title: pageTitle, desc: truncate(metaDesc, 35), canonical,
-                lang, alt: altEbics(c.code), paywalled: false }) + `
+                lang, alt: codeIndexed(relEbics) ? indexedAlt(altEbics(c.code)) : undefined,
+                noindex: !codeIndexed(relEbics), menuAlt: altEbics(c.code), paywalled: false }) + `
 ${NAV(lang)}
 <main>
   <div class="wrap">
@@ -1025,8 +1049,10 @@ function isoPage(c, lang = 'fr') {
     ? `<p style="font-size:14.5px;color:var(--muted);line-height:1.7;white-space:pre-line">${esc(c.usageRules)}</p>`
     : '';
 
+  const relIso = PATHS[lang].iso + c.isoCode + '/';
   return head({ title: pageTitle, desc: metaDesc, canonical,
-                lang, alt: altIso(c.isoCode), paywalled: false }) + `
+                lang, alt: codeIndexed(relIso) ? indexedAlt(altIso(c.isoCode)) : undefined,
+                noindex: !codeIndexed(relIso), menuAlt: altIso(c.isoCode), paywalled: false }) + `
 ${NAV(lang)}
 <main>
   <div class="wrap">
@@ -1744,11 +1770,14 @@ function sitemapEntries() {
     // L'anglais passe en priorité légèrement inférieure : c'est la version
     // secondaire, le français reste la référence du site.
     const prio = lang === 'fr' ? '0.7' : '0.6';
+    // Fiches hors index (data/index-keep.js) : hors sitemap.
     for (const c of DATA[lang].ebics) {
-      pages.push({ url: `${P.ebics}${c.code}/`, prio, freq: 'monthly', alt: altEbics(c.code) });
+      const url = `${P.ebics}${c.code}/`;
+      if (codeIndexed(url)) pages.push({ url, prio, freq: 'monthly', alt: indexedAlt(altEbics(c.code)) });
     }
     for (const c of DATA[lang].iso) {
-      pages.push({ url: `${P.iso}${c.isoCode}/`, prio, freq: 'monthly', alt: altIso(c.isoCode) });
+      const url = `${P.iso}${c.isoCode}/`;
+      if (codeIndexed(url)) pages.push({ url, prio, freq: 'monthly', alt: indexedAlt(altIso(c.isoCode)) });
     }
   }
   return [...STATIC_PAGES, ...pages];
@@ -1782,7 +1811,13 @@ function checkSitemapCoverage(entries) {
   const listed  = new Set(entries.map(e => urlToFile(e.url)));
   const onDisk  = new Set(listHtmlFiles());
 
-  const orphans = [...onDisk].filter(f => !listed.has(f) && !SITEMAP_EXCLUDE.has(f)).sort();
+  // Fiches de codes volontairement hors index : hors sitemap, sans être des orphelines.
+  const noindexFiles = new Set();
+  for (const lang of ['fr', 'en', 'de']) {
+    for (const c of DATA[lang].ebics) { const u = `${PATHS[lang].ebics}${c.code}/`; if (!codeIndexed(u)) noindexFiles.add(urlToFile(u)); }
+    for (const c of DATA[lang].iso)   { const u = `${PATHS[lang].iso}${c.isoCode}/`; if (!codeIndexed(u)) noindexFiles.add(urlToFile(u)); }
+  }
+  const orphans = [...onDisk].filter(f => !listed.has(f) && !SITEMAP_EXCLUDE.has(f) && !noindexFiles.has(f)).sort();
   const missing = [...listed].filter(f => !onDisk.has(f)).sort();
   const staleExcludes = [...SITEMAP_EXCLUDE.keys()].filter(f => !onDisk.has(f)).sort();
 
@@ -1815,7 +1850,7 @@ function sitemap(entries) {
     '\n' + ['fr','en','de'].filter(l => p.alt[l] !== undefined).map(l =>
       `    <xhtml:link rel="alternate" hreflang="${l}" href="${BASE}${p.alt[l]}"/>`
     ).join('\n') +
-    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${p.alt.fr}"/>`;
+    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${p.alt.fr ?? Object.values(p.alt)[0]}"/>`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
