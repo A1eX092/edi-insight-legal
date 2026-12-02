@@ -45,25 +45,37 @@
   </url>
   <url>
     <loc>https://ediinsight.app/vigie/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ediinsight.app/vigie/declaration-urssaf-31-octobre-2026/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ediinsight.app/vigie/seuils-franchise-tva-2026/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ediinsight.app/vigie/depassement-seuil-tva/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ediinsight.app/vigie/plafonds-micro-entreprise-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ediinsight.app/vigie/taux-cotisations-urssaf-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -96,7 +96,7 @@ module.exports = {
     lead: "Vigie a été conçue par un auto-entrepreneur, pour les auto-entrepreneurs. Elle suit le chiffre d'affaires que vous encaissez et vous prévient avant que vous franchissiez un seuil : franchise de TVA, plafond du régime, échéance Urssaf. Toutes les règles utilisées sont datées et sourcées, consultables dans l'application.",
     stores: {
       apple: 'https://apps.apple.com/fr/app/id6798221499',
-      google: 'https://play.google.com/store/apps/details?id=com.alexandrevoisin.vigie',
+      google: 'https://play.google.com/store/apps/details?id=com.alexandrevoisin.vigie&referrer=utm_source%3Dediinsight%26utm_medium%3Dvitrine%26utm_campaign%3Dvigie',
       brochure: '/vigie/plaquette-vigie.pdf',
     },
     marks: [

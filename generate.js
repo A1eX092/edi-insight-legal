@@ -2963,7 +2963,7 @@ function vigiePage(lang = 'fr') {
     downloadUrl: [V.stores.apple, V.stores.google],
     author: { '@type': 'Person', name: 'Alexandre Voisin' },
   };
-  const playBtn = `<a class="btn btn-ghost" href="${V.stores.google}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
+  const playBtn = `<a class="btn btn-ghost" href="${esc(V.stores.google)}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
   const feats = V.features.map((f, i) => `
     <div><span class="k">${String(i + 1).padStart(2, '0')}</span><h3>${esc(f.h)}</h3><p>${esc(f.p)}</p></div>`).join('');
   const marks = V.marks.map(f =>
@@ -3024,7 +3024,7 @@ ${ANALYTICS}
 }
 
 function vigieFinalBand(V, H) {
-  const playBtn = `<a class="btn btn-ghost" href="${V.stores.google}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
+  const playBtn = `<a class="btn btn-ghost" href="${esc(V.stores.google)}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
   return `<section class="final">
   <div class="wrap final-in">
     <div>
@@ -3048,19 +3048,20 @@ function vigieGuidePage(g, lang = 'fr') {
     mainEntity: g.faq.map(f => ({ '@type': 'Question', name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
-  const playBtn = `<a class="btn btn-ghost" href="${V.stores.google}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
+  const playBtn = `<a class="btn btn-ghost" href="${esc(V.stores.google)}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
   const secs = g.sections.map(s => `<h2>${esc(s.h2)}</h2>${s.html}`).join('\n');
   const faq = g.faq.map(f => `
   <details>
     <summary>${esc(f.q)}</summary>
     <p>${esc(f.a)}</p>
   </details>`).join('');
-  const sources = g.sources.map(x =>
-    `<li><a href="${x.href}" target="_blank" rel="noopener">${esc(x.label)}</a></li>`).join('');
+  const sources = g.sources.map(x => x.href
+    ? `<li><a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a></li>`
+    : `<li>${esc(x.label)}</li>`).join('');
   const others = VIGIE_GUIDES.filter(x => x.slug !== g.slug)
     .map(x => `<li><a href="/vigie/${x.slug}/">${esc(x.h1)}</a></li>`).join('');
 
-  return head({ title: g.title, desc: g.desc, canonical, lang, article: { published: '2026-10-19', modified: '2026-10-19' } }).replace('</style>\n</head>', `${VIGIE_CSS}</style>\n</head>`)
+  return head({ title: g.title, desc: g.desc, canonical, lang, article: { published: g.published || '2026-10-19', modified: g.published || '2026-10-19' } }).replace('</style>\n</head>', `${VIGIE_CSS}</style>\n</head>`)
 + `
 <script type="application/ld+json">
 ${JSON.stringify(faqLd, null, 2)}
