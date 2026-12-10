@@ -90,20 +90,47 @@ module.exports = {
   vigie: {
     file: 'vigie/index.html',
     title: 'Vigie Micro — seuils de TVA et Urssaf pour auto-entrepreneurs',
-    desc: "Vigie Micro suit votre chiffre d'affaires et vous prévient avant un seuil de TVA ou de régime micro. iPhone, iPad et Android. 7 jours d'essai gratuit.",
-    kicker: 'Vigie Micro · seuils · TVA · Urssaf · micro-entreprise',
+    desc: "Vigie Micro suit votre chiffre d'affaires, vous prévient avant un seuil de TVA et reçoit vos factures électroniques. iPhone, iPad, Android. 1 mois d'essai.",
+    kicker: 'Vigie Micro · seuils · TVA · Urssaf · facture électronique',
     h1: 'Savoir combien vous pouvez vraiment dépenser, et ne jamais dépasser un seuil sans le voir venir.',
-    lead: "Vigie a été conçue par un auto-entrepreneur, pour les auto-entrepreneurs. Elle suit le chiffre d'affaires que vous encaissez et vous prévient avant que vous franchissiez un seuil : franchise de TVA, plafond du régime, échéance Urssaf. Toutes les règles utilisées sont datées et sourcées, consultables dans l'application.",
+    lead: "Vigie a été conçue par un auto-entrepreneur, pour les auto-entrepreneurs. Elle suit le chiffre d'affaires que vous encaissez et vous prévient avant que vous franchissiez un seuil : franchise de TVA, plafond du régime, échéance Urssaf. Elle reçoit aussi vos factures fournisseurs en électronique et prépare celles que vous émettrez. Toutes les règles utilisées sont datées et sourcées, consultables dans l'application.",
     stores: {
       apple: 'https://apps.apple.com/fr/app/id6798221499',
       google: 'https://play.google.com/store/apps/details?id=com.alexandrevoisin.vigie&referrer=utm_source%3Dediinsight%26utm_medium%3Dvitrine%26utm_campaign%3Dvigie',
       brochure: '/vigie/plaquette-vigie.pdf',
     },
     marks: [
-      { n: 'Chez vous', d: "Vos données restent chez vous. Pas de compte à créer, pas de banque à connecter, aucun serveur chez l'éditeur." },
+      { n: 'Chez vous', d: "Vos données restent chez vous. Aucun compte Vigie à créer, pas de banque à connecter, aucun serveur chez l'éditeur." },
       { n: 'Sourcées', d: 'Des règles sourcées et datées. Chaque seuil et chaque taux porte sa référence officielle et sa date de vérification.' },
-      { n: 'Partout', d: "iPhone, iPad et Android. 7 jours d'essai gratuit, puis abonnement mensuel ou annuel." },
+      { n: 'Partout', d: "iPhone, iPad et Android. Un mois d'essai gratuit, puis abonnement mensuel ou annuel." },
     ],
+    news: {
+      h2: 'Nouveau : la facture électronique entre dans Vigie',
+      lead: "Recevoir ses factures fournisseurs en électronique est obligatoire depuis le 1er septembre 2026. Les émettre le sera au 1er septembre 2027 pour les micro-entreprises. Vigie se branche en API à SUPER PDP, une plateforme agréée par l'administration : elle reçoit les factures de vos fournisseurs et achemine celles que vous émettez.",
+      cards: [
+        { k: 'NOUVEAU', h: 'Les factures reçues, dès aujourd\'hui', p: "Une fois votre compte SUPER PDP relié, Vigie vient lire les factures de vos fournisseurs et les affiche dans « Factures reçues », avec leur pièce et leur date d'échéance. Chacune devient une dépense en un geste, déjà remplie." },
+        { k: 'NOUVEAU', h: 'Déposer, prêt pour 2027', p: "Une facture émise à un professionnel part en un geste, au format Factur-X attendu par les plateformes. Vigie suit ensuite son statut : déposée, acceptée, refusée, encaissée. Les factures aux particuliers restent en PDF : elles ne sont pas concernées." },
+      ],
+      shot: { src: '/vigie/vigie-facturation-electronique.png', alt: "Vigie sur iPhone : écran « Facturation électronique » qui explique pourquoi relier un compte à SUPER PDP, plateforme agréée, et que SUPER PDP vérifiera l'identité de l'entreprise.", cap: 'Réglages, Facturation électronique : relier son compte en quelques minutes', w: 600, h: 826 },
+      stepsH: 'Relier son compte, en pratique',
+      steps: [
+        "Dans Vigie, ouvrez <b>Réglages</b>, puis <b>Facturation électronique</b>, puis <b>Plateforme d'envoi</b>.",
+        "Connectez-vous à SUPER PDP, ou créez-y votre compte. La page s'ouvre dans le navigateur sécurisé du téléphone : Vigie ne voit jamais votre mot de passe.",
+        "SUPER PDP vérifie l'identité de l'entreprise une seule fois, avec une pièce d'identité. C'est une obligation de toutes les plateformes agréées.",
+        "De retour dans Vigie, le compte apparaît comme relié : les factures reçues s'affichent et le dépôt est actif.",
+      ],
+      stepsNote: "Vigie n'est pas une plateforme agréée et n'inscrit pas l'entreprise à la réception : cela se règle chez SUPER PDP. Le compte vous appartient, avec ses conditions et son tarif.",
+      restH2: 'Et tout le reste',
+      rest: [
+        { k: 'NOUVEAU', h: "Tout l'historique repris en un import", p: "Un fichier CSV suffit : un tableur, l'export d'une autre application ou le relevé du compte pro. Sur un relevé, chaque ligne trouve sa place : recette, dépense avec sa catégorie, cotisation Urssaf, impôt, virement vers le compte perso ou retrait d'espèces. On vérifie, on coche, on importe. Les doublons sont repérés et rien n'est deviné." },
+        { k: 'NOUVEAU MÉTIER', h: 'Les masseurs-kinésithérapeutes conventionnés', p: "Un mode au réel, distinct du régime micro : cotisations du kiné conventionné, suivi du compte professionnel et rapprochement bancaire, registre du matériel avec amortissement, et aide à la déclaration 2035." },
+        { k: 'PRÉVISIONNEL', h: "La trajectoire de l'année", p: "Le prévisionnel est accessible directement et montre où mène l'année, seuils compris, en ajoutant les devis en attente et les contrats espérés." },
+        { k: 'TRÉSORERIE', h: 'Les espèces, enfin justes', p: "Un paiement en liquide entre au livre des recettes, mais ne compte dans le solde du compte pro qu'une fois déposé à la banque, avec le nouveau « Dépôt d'espèces »." },
+        { k: 'TRÉSORERIE', h: 'Les grosses échéances, annoncées', p: "Cotisations, TVA, impôt : les montants importants à venir sont signalés à l'avance, avec ce qu'ils représentent pour la trésorerie." },
+        { k: 'DOCUMENTS', h: 'Les devis reçus', p: "Le devis d'un fournisseur s'importe en photo ou en PDF. Vigie le range avec sa pièce dans Documents, à côté des factures." },
+        { k: 'TRÉSORERIE', h: 'Un rappel chaque mois', p: "Vigie invite à comparer son solde avec celui de la banque. Un écart repéré tôt se corrige en une minute." },
+      ],
+    },
     doH2: 'Ce que Vigie fait pour vous',
     features: [
       { h: 'Combien il vous reste vraiment', p: "Vous notez ce que vous encaissez ; Vigie calcule ce qu'il faut mettre de côté pour l'Urssaf, la TVA et l'impôt, et ce qui reste réellement disponible." },
@@ -124,6 +151,9 @@ module.exports = {
           "<b>Vous démarrez.</b> Vous ne savez pas encore quand tombe votre première déclaration ni ce que vous devez mettre de côté : Vigie vous le dit dès la saisie de votre première recette.",
           "<b>Vous approchez d'un seuil.</b> Franchise de TVA en particulier : le passage se joue parfois sur une seule facture.",
           "<b>Vous faites vos factures sur Word, sur papier ou sur un tableur.</b> Devis et factures en quelques minutes avec votre logo et les mentions obligatoires, livre des recettes et registre des achats exportables.",
+          "<b>Vous recevez des factures de fournisseurs.</b> Depuis le 1er septembre 2026, vous devez pouvoir les recevoir en électronique : Vigie les affiche, une fois votre compte SUPER PDP relié.",
+          "<b>Vous êtes masseur-kinésithérapeute conventionné.</b> Un mode au réel dédié : cotisations, compte professionnel, registre du matériel avec amortissement et aide à la déclaration 2035.",
+          "<b>Vous avez déjà un historique.</b> Un fichier CSV (tableur, autre application, relevé du compte pro) suffit pour le reprendre en un import.",
         ],
       },
       {
@@ -135,7 +165,8 @@ module.exports = {
       {
         h2: 'Vos données restent chez vous',
         paras: [
-          "Pas de compte à créer, pas de banque à connecter, aucun serveur chez l'éditeur. Vos chiffres d'affaires, vos clients et vos justificatifs restent dans votre appareil.",
+          "Aucun compte Vigie à créer, pas de banque à connecter, aucun serveur chez l'éditeur. Vos chiffres d'affaires, vos clients et vos justificatifs restent dans votre appareil.",
+          "<b>Une seule exception, si vous la choisissez.</b> La facturation électronique passe par une plateforme agréée : si vous reliez un compte SUPER PDP, les factures que vous déposez et que vous recevez transitent par cette plateforme, selon ses conditions. Tant que vous ne reliez pas de compte, rien ne passe par elle.",
           "<b>Sauvegarde.</b> Sur iPhone et iPad, la synchronisation iCloud est optionnelle et reste sur votre compte personnel. Sur Android, le système peut sauvegarder automatiquement vers votre Google Drive si vous l'avez activé, et l'application propose un export manuel dans un fichier.",
           "Fiche de confidentialité de l'App Store : aucune donnée collectée. Sur Google Play, la déclaration de sécurité des données est consultable depuis la page de l'application. <a href=\"https://a1ex092.github.io/vigie-legal/politique-confidentialite.html\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité</a>.",
         ],
@@ -143,13 +174,13 @@ module.exports = {
       {
         h2: "Ce que Vigie n'est pas",
         paras: [
-          "Ni logiciel de comptabilité, ni télédéclarant, ni conseil personnalisé. Vigie ne se substitue ni à l'Urssaf, ni à impots.gouv.fr, ni à un professionnel du chiffre. Elle ne transmet rien à l'Urssaf ni à l'administration fiscale à votre place : elle prépare le chiffre, vous le reportez vous-même.",
+          "Ni logiciel de comptabilité, ni télédéclarant, ni plateforme agréée, ni conseil personnalisé. Vigie ne se substitue ni à l'Urssaf, ni à impots.gouv.fr, ni à un professionnel du chiffre. Elle ne transmet rien à l'Urssaf ni à l'administration fiscale à votre place : elle prépare le chiffre, vous le reportez vous-même. Pour la facture électronique, elle se branche à une plateforme agréée, SUPER PDP, chez qui se règle l'inscription de l'entreprise.",
         ],
       },
       {
         h2: 'Essai et tarifs',
         paras: [
-          "<b>7 jours d'essai gratuit</b>, sans engagement, avec toutes les fonctions et sans compte à créer. Ensuite, un abonnement mensuel ou annuel, résiliable à tout moment. Les prix et la résiliation sont gérés par l'App Store ou Google Play : ils sont affichés sur la fiche de l'application.",
+          "<b>Un mois d'essai gratuit</b>, sans engagement, avec toutes les fonctions et aucun compte Vigie à créer. Ensuite, un abonnement mensuel ou annuel, résiliable à tout moment. Les prix et la résiliation sont gérés par l'App Store ou Google Play : ils sont affichés sur la fiche de l'application. Le compte SUPER PDP, lui, relève de ses propres conditions et de son propre tarif.",
         ],
       },
       {
@@ -163,12 +194,16 @@ module.exports = {
     ],
     faq: [
       { q: 'Vigie remplace-t-elle ma déclaration Urssaf ?', a: "Non. Vigie calcule le chiffre à reporter, la période et la date d'échéance, et vous rappelle avant chaque échéance. La déclaration reste à faire sur autoentrepreneur.urssaf.fr." },
-      { q: 'Mes données sont-elles envoyées quelque part ?', a: "Non. Il n'y a aucun serveur chez l'éditeur. Elles restent sur votre appareil, avec une sauvegarde optionnelle sur votre iCloud (iPhone, iPad) ou votre Google Drive (Android)." },
-      { q: 'Vigie est-elle gratuite ?', a: "Vous l'essayez 7 jours gratuitement, avec toutes les fonctions. Ensuite, un abonnement mensuel ou annuel est nécessaire." },
+      { q: 'Mes données sont-elles envoyées quelque part ?', a: "Pas par Vigie : il n'y a aucun serveur chez l'éditeur, et vos données restent sur votre appareil, avec une sauvegarde optionnelle sur votre iCloud (iPhone, iPad) ou votre Google Drive (Android). Seule exception, si vous la choisissez : la facturation électronique, qui passe par la plateforme agréée SUPER PDP une fois votre compte relié." },
+      { q: 'Vigie est-elle gratuite ?', a: "Vous l'essayez un mois gratuitement, avec toutes les fonctions. Ensuite, un abonnement mensuel ou annuel est nécessaire." },
+      { q: 'Vigie est-elle une plateforme agréée pour la facture électronique ?', a: "Non. Vigie se branche en API à SUPER PDP, une plateforme agréée, qui reçoit les factures de vos fournisseurs et achemine celles que vous émettez. Vous reliez votre compte depuis Réglages, Facturation électronique ; l'identité de l'entreprise est vérifiée une seule fois par SUPER PDP." },
+      { q: 'Dois-je déjà émettre mes factures en électronique ?', a: "Recevoir des factures en électronique est obligatoire depuis le 1er septembre 2026. Les émettre le sera au 1er septembre 2027 pour les micro-entreprises. Les factures adressées à des particuliers ne sont pas concernées et restent en PDF." },
+      { q: 'Vigie convient-elle aux masseurs-kinésithérapeutes ?', a: "Oui, aux kinésithérapeutes conventionnés : un mode au réel, distinct du régime micro, avec les cotisations du kiné conventionné, le suivi du compte professionnel et le rapprochement bancaire, le registre du matériel avec amortissement et une aide à la déclaration 2035." },
+      { q: 'Puis-je reprendre mon historique ?', a: "Oui, en un import. Un fichier CSV suffit : un tableur, l'export d'une autre application ou le relevé du compte pro. Vous vérifiez et cochez les lignes avant d'importer ; les doublons sont repérés et rien n'est deviné." },
       { q: 'Sur quels appareils ?', a: 'iPhone, iPad et Android.' },
       { q: 'Les règles fiscales sont-elles à jour ?', a: "Chaque règle affichée porte sa source officielle et sa date de vérification, consultables dans l'application." },
     ],
-    finalH2: "7 jours d'essai gratuit, sans compte à créer.",
+    finalH2: "Un mois d'essai gratuit, aucun compte Vigie à créer.",
     finalP: "Vous téléchargez, vous saisissez votre activité et votre date de création, et vous voyez immédiatement vos seuils, votre prochaine échéance et ce que vous devez mettre de côté.",
   },
 };

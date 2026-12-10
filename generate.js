@@ -2931,6 +2931,7 @@ const VIGIE_GUIDES = require('./data/guides-vigie.fr.js');
 const VIGIE_CSS = `
   .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:20px 0 10px}
   .feat>div{border:1px solid var(--border);border-radius:14px;padding:20px;background:var(--surface)}
+  .feat>div:last-child:nth-child(3n+1){grid-column:1/-1}
   .feat .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;
     color:var(--accent);display:block;margin-bottom:8px}
   .feat h3{font-size:18px;margin-bottom:8px}
@@ -2961,11 +2962,25 @@ function vigiePage(lang = 'fr') {
     url: canonical,
     inLanguage: 'fr',
     downloadUrl: [V.stores.apple, V.stores.google],
+    featureList: [...V.news.cards, ...V.news.rest, ...V.features].map(f => f.h),
     author: { '@type': 'Person', name: 'Alexandre Voisin' },
   };
   const playBtn = `<a class="btn btn-ghost" href="${esc(V.stores.google)}" target="_blank" rel="noopener">Disponible sur Google Play</a>`;
   const feats = V.features.map((f, i) => `
     <div><span class="k">${String(i + 1).padStart(2, '0')}</span><h3>${esc(f.h)}</h3><p>${esc(f.p)}</p></div>`).join('');
+  const N = V.news;
+  const newsCard = f => `
+    <div><span class="k">${esc(f.k)}</span><h3>${esc(f.h)}</h3><p>${esc(f.p)}</p></div>`;
+  const newsHtml = `
+      <h2>${esc(N.h2)}</h2>
+      <p>${esc(N.lead)}</p>
+      <div class="feat">${N.cards.map(newsCard).join('')}</div>
+      <div class="shots"><figure><img src="${N.shot.src}" alt="${esc(N.shot.alt)}" width="${N.shot.w}" height="${N.shot.h}" loading="lazy"><figcaption>${esc(N.shot.cap)}</figcaption></figure></div>
+      <h3>${esc(N.stepsH)}</h3>
+      <ol>${N.steps.map(x => `<li>${x}</li>`).join('')}</ol>
+      <p style="font-size:14.5px;color:var(--dim)">${esc(N.stepsNote)}</p>
+      <h2>${esc(N.restH2)}</h2>
+      <div class="feat">${N.rest.map(newsCard).join('')}</div>`;
   const marks = V.marks.map(f =>
     `<div class="fact"><div class="n">${esc(f.n)}</div><div class="d">${esc(f.d)}</div></div>`).join('');
   const shots = V.shots.map(x => `
@@ -2996,12 +3011,12 @@ ${crumb(lang, [{ label: 'Vigie Micro' }])}
     <div class="actions" style="margin-top:22px">
       ${storeBtn(H, V.stores.apple)}
       ${playBtn}
-      <a class="btn btn-ghost" href="${V.stores.brochure}" target="_blank" rel="noopener">Télécharger la plaquette (PDF)</a>
+      <a class="btn btn-ghost" href="${V.stores.brochure}" target="_blank" rel="noopener">Télécharger le guide des nouveautés (PDF)</a>
     </div>
   </header>
   <div class="facts" style="margin:0 0 44px">${marks}</div>
   <div class="prod-body" style="grid-template-columns:1fr">
-    <div class="prod-main art">
+    <div class="prod-main art">${newsHtml}
       <h2>${esc(V.doH2)}</h2>
       <div class="feat">${feats}</div>
       <div class="shots">${shots}</div>
@@ -3081,7 +3096,7 @@ ${crumb(lang, [{ label: 'Vigie Micro', href: SITE + 'vigie/' }, { label: g.crumb
       <h2>Ce que fait Vigie</h2>
       ${g.vigieHtml}
       <div class="art-cta">
-        <p>7 jours d'essai gratuit, sans compte à créer.</p>
+        <p>Un mois d'essai gratuit, aucun compte Vigie à créer.</p>
         <div class="actions">${storeBtn(H, V.stores.apple)}${playBtn}</div>
       </div>
       <div class="prod-faq art-faq">
