@@ -935,11 +935,18 @@ function ebicsPage(c, lang = 'fr') {
   const catLabel  = catLabelFor(lang, c.category);
   const canonical = ebicsUrl(lang, c.code);
 
-  const pageTitle = {
-    en: `EBICS error ${c.code} — ${truncate(c.description, 10)} | EDI Insight`,
-    de: `EBICS-Fehler ${c.code} — ${truncate(c.description, 10)} | EDI Insight`,
-    fr: `Code EBICS ${c.code} — ${truncate(c.description, 10)} | EDI Insight`,
-  }[lang];
+  // Titre ≤ 70 caractères (seuil de Bing Webmaster Tools, « Title too long ») :
+  // la description naturelle si elle tient, sinon le nom technique du code
+  // (EBICS_AUTHENTICATION_FAILED…), court et déjà ce que les internautes tapent.
+  // Avant : 10 premiers mots coupés net par « … », jusqu'à 136 caractères.
+  const titlePrefix = { en: `EBICS error ${c.code}`, de: `EBICS-Fehler ${c.code}`, fr: `Code EBICS ${c.code}` }[lang];
+  const titleSuffix = ' | EDI Insight';
+  const titleDesc   = c.description.trim().replace(/\.$/, '');
+  const titleTail   = (titlePrefix + ' — ' + titleDesc + titleSuffix).length <= 70 ? titleDesc : c.label;
+  // Nom technique très long : on retire aussi le suffixe plutôt que de dépasser 70.
+  const pageTitle   = (`${titlePrefix} — ${titleTail}${titleSuffix}`).length <= 70
+    ? `${titlePrefix} — ${titleTail}${titleSuffix}`
+    : `${titlePrefix} — ${titleTail}`;
   const metaDesc  = {
     en: `EBICS error code ${c.code} (${c.label}): ${c.description} Category: ${catLabel}. EBICS ${c.ebics_version.join(' and ')}.`,
     de: `EBICS-Fehlercode ${c.code} (${c.label}): ${c.description} Kategorie: ${catLabel}. EBICS ${c.ebics_version.join(' und ')}.`,
