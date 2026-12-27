@@ -199,6 +199,13 @@
       h2, h3, h4, .label { break-after: avoid; }
       .feature { padding: 5mm 6mm; margin-top: 4mm; }
       a { text-decoration: none; }
+      ol.feat li { padding: 2mm 0; }
+      ol.feat p { font-size: 9.5pt; margin-top: 0; }
+      ol.steps > li { margin: 2px 0; padding-top: 3px; padding-bottom: 3px; }
+      .prices { margin-top: 4mm; }
+      .price li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+      #offres h3 { margin-top: 4mm !important; }
+      #offres ul.dots li { margin: .5mm 0; font-size: 9.5pt; }
     }
   </style>
 </head>
@@ -211,7 +218,7 @@
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)" fill="none" stroke="#8FB3FF" stroke-width="2.4"/><rect x="13.5" y="13.5" width="13" height="13" rx="1.5" transform="rotate(45 20 20)" fill="#4F8CFF"/></svg>
       <div><div class="name">EDI Insight</div><div class="tag">SEPA · ISO 20022 · EBICS · CFONB</div></div>
     </div>
-    <span class="label light">Guide utilisateur · édition novembre 2026</span>
+    <span class="label light">Guide utilisateur · édition décembre 2026</span>
     <h1>Prendre en main EDI Insight, <em>fonction par fonction.</em></h1>
     <p class="lead">Valider un fichier, lire des relevés, comprendre un rejet, structurer des adresses, produire un fichier pour la banque : ce guide reprend chaque écran de l'application, <b>avec ses libellés réels</b>, étape par étape.</p>
     <div class="pillars">
@@ -245,6 +252,7 @@
       <li><span class="n">04</span><div><h4>Structurer vos adresses</h4><p>Conversion des adresses en texte libre (<code>AdrLine</code>) vers l'adresse structurée ISO 20022.</p></div></li>
       <li><span class="n">05</span><div><h4>Générer des fichiers</h4><p>Fichiers de test à données fictives, ou vrais fichiers transmissibles depuis un CSV.</p></div></li>
       <li><span class="n">06</span><div><h4>Consulter les référentiels</h4><p>Codes EBICS, codes rejets ISO, balises XML, services, EDIFACT, protocoles et évolutions réglementaires.</p></div></li>
+      <li><span class="n">07</span><div><h4>Préparer un virement à l'étranger</h4><p>Pays par pays : données du bénéficiaire, code motif, devise et frais.</p></div></li>
     </ol>
 
     <div class="privacy">
@@ -263,7 +271,7 @@
     <h3 style="margin-top:34px">Où trouver quoi</h3>
     <p style="margin-top:6px;font-size:14.5px">La barre du haut contient cinq onglets ; votre compte est en haut à droite, sous vos initiales.</p>
     <div class="map">
-      <div class="tab"><h4>Accueil</h4><ul><li>Raccourcis vers les fonctions</li><li>EBICS versions</li></ul></div>
+      <div class="tab"><h4>Accueil</h4><ul><li>Raccourcis vers les fonctions</li><li>Virements internationaux</li><li>EBICS versions</li></ul></div>
       <div class="tab"><h4>Analyser</h4><ul><li>Valider</li><li>Diagnostiquer</li><li>Comparer</li><li>Pourquoi ?</li><li>Adresses</li><li>Générer</li></ul></div>
       <div class="tab"><h4>Référentiels</h4><ul><li>Services</li><li>Balises XML</li><li>Codes rejets</li><li>EDIFACT</li></ul></div>
       <div class="tab"><h4>EBICS</h4><ul><li>Codes erreurs 090xxx et 091xxx</li></ul></div>
@@ -324,6 +332,7 @@
         <li><strong>Rejets</strong> : chaque opération rejetée devient une carte avec <strong>Message banque</strong>, <strong>Description</strong>, <strong>Causes probables</strong>, <strong>Actions recommandées</strong> et niveau de <strong>Confiance</strong>.</li>
         <li>Exportez les résultats en <strong>CSV</strong>, pour tous les fichiers à la fois.</li>
       </ol>
+      <p>La fiche d'un rejet tient compte du type d'opération : <strong>virement ou prélèvement SEPA</strong>. Sur un relevé allemand, le <strong>code DK</strong> (GVC et motif 901 à 939) est décodé.</p>
       <figure class="shot">
         <div class="win"><div class="bar"><i></i><i></i><i></i><span>Analyser · Diagnostiquer</span></div><img src="guide-ecran-releves.jpg" alt="Cinq relevés chargés et bilan de couverture" width="1920" height="1640" loading="lazy"></div>
         <figcaption>Quatre mois de relevés en camt.053, MT940 et CFONB 120 : la rupture de solde entre février et mars est signalée (données fictives).</figcaption>
@@ -357,7 +366,7 @@
     <div class="feature keep" id="adresses">
       <div class="head"><span class="n">05</span><h3>Adresses structurées</h3><span class="tag pro">Convertisseur ou Pro</span></div>
       <div class="path">Analyser → Adresses</div>
-      <p>Convertit les adresses en texte libre (<code>AdrLine</code>) en adresses structurées ISO 20022 (<code>StrtNm</code>, <code>BldgNb</code>, <code>PstCd</code>, <code>TwnNm</code>, <code>Ctry</code>). Elles deviendront obligatoires à l'échéance de la migration SWIFT, initialement prévue en novembre 2026 et <strong>reportée depuis</strong> (nouvelle date non communiquée).</p>
+      <p>Convertit les adresses en texte libre (<code>AdrLine</code>) en adresses structurées ISO 20022 (<code>StrtNm</code>, <code>BldgNb</code>, <code>PstCd</code>, <code>TwnNm</code>, <code>Ctry</code>). La fin des adresses <em>entièrement</em> libres était prévue en novembre 2026 ; Swift (virements internationaux) et l'EPC (SEPA) l'ont <strong>reportée</strong>, nouvelles dates non communiquées. Le format hybride restera accepté.</p>
       <ol class="steps">
         <li>« <strong>Importer un fichier XML ou CSV</strong> » : un fichier de paiement, ou votre référentiel de tiers (modèle CSV téléchargeable).</li>
         <li>Pour chaque adresse : l'<strong>adresse originale</strong> et sa version <strong>structurée ISO 20022</strong>, avec son statut : <strong>À convertir</strong>, <strong>À compléter</strong>, <strong>Incomplet</strong> ou déjà conforme.</li>
@@ -398,13 +407,27 @@
       <ul class="dots">
         <li><strong>Référentiels</strong> : Services (dont BTF EBICS 3.0), Balises XML ISO 20022, Codes rejets ISO, EDIFACT. Chaque page a sa recherche.</li>
         <li><strong>EBICS</strong> : les codes 090xxx et 091xxx, filtrables par catégorie (authentification, certificat, technique, métier, information) et par gravité.</li>
-        <li><strong>Plus</strong> : Évolutions réglementaires (VOP, DSP3…), Documentation (INI, certificat, mandat…), Protocoles (EBICS, SWIFT, PeSIT…).</li>
+        <li><strong>Plus</strong> : Évolutions réglementaires (VOP, DSP3, FRIDA, SCARLET, code FR01…), Documentation (INI, certificat, mandat…), Protocoles (EBICS, SWIFT, PeSIT…).</li>
         <li>La <strong>signification</strong> d'un code est gratuite. La <strong>résolution</strong> (causes probables, actions recommandées, qui doit agir, rejeu possible ou non) est réservée aux abonnés Pro.</li>
+        <li><strong>Avec un compte gratuit</strong> : 3 résolutions offertes par référentiel (codes EBICS et motifs de rejet). Une résolution débloquée reste consultable.</li>
       </ul>
     </div>
 
+    <div class="feature keep" id="virements-internationaux">
+      <div class="head"><span class="n">09</span><h3>Virements internationaux</h3><span class="tag free">Gratuit</span></div>
+      <div class="path">Accueil → Virements internationaux</div>
+      <p>Avant d'émettre un virement vers l'étranger : ce qu'il faut savoir, <strong>pays par pays</strong> (250 pays et territoires).</p>
+      <ol class="steps">
+        <li>Depuis l'<strong>Accueil</strong>, ouvrez « <strong>Virements internationaux</strong> » (<a href="https://app.ediinsight.app/?v=virements&amp;utm_source=vitrine&amp;utm_campaign=guide">ouvrir</a>).</li>
+        <li>Tapez le nom du <strong>pays de destination</strong> et choisissez-le dans la liste.</li>
+        <li>Lisez la fiche : <strong>données à demander au bénéficiaire</strong>, exigences de <strong>code motif</strong>, <strong>devise</strong> et <strong>frais</strong> (SHA, OUR).</li>
+        <li>Vérifiez au besoin les <strong>sources officielles</strong> citées en bas de fiche.</li>
+      </ol>
+      <p class="callout">La fiche prépare votre demande. Votre banque reste la référence pour ses propres exigences.</p>
+    </div>
+
     <div class="feature keep" id="abonnement">
-      <div class="head"><span class="n">09</span><h3>S'abonner et gérer son compte</h3></div>
+      <div class="head"><span class="n">10</span><h3>S'abonner et gérer son compte</h3></div>
       <ol class="steps">
         <li>Sur un écran payant, cochez « <strong>J'ai lu et j'accepte les CGV</strong> » : les boutons de prix s'activent.</li>
         <li>Choisissez l'offre et la période. Le paiement s'ouvre chez <strong>Stripe</strong> ; la facture est automatique.</li>
@@ -422,7 +445,7 @@
     <p class="intro">Sans engagement, résiliable à tout moment. TVA non applicable, art. 293 B du CGI.</p>
     <div class="prices">
       <div class="price"><div class="k">Gratuit</div><div class="amt">0 €</div><div class="yr">Sans compte</div>
-        <ul><li>Valider un fichier</li><li>Comparer deux fichiers</li><li>Fichier de test</li><li>Référentiels et significations des codes</li></ul></div>
+        <ul><li>Valider un fichier</li><li>Comparer deux fichiers</li><li>Fichier de test</li><li>Référentiels et significations des codes</li><li>Virements internationaux</li><li>3 résolutions offertes avec un compte</li></ul></div>
       <div class="price hl"><div class="k">Pro · tout inclus</div><div class="amt">35 €<small>/ mois</small></div><div class="yr">ou 360 € par an</div>
         <ul><li>Diagnostiquer : relevés et rejets</li><li>Pourquoi ?</li><li>Résolutions EBICS et codes rejets</li><li>Convertisseur et générateur</li><li>Export PDF</li></ul></div>
       <div class="price"><div class="k">Convertisseur</div><div class="amt">25 €<small>/ mois</small></div><div class="yr">ou 250 € par an</div>
@@ -452,7 +475,7 @@
         <div><span class="label light">Application</span><a href="https://app.ediinsight.app/?utm_source=vitrine&amp;utm_campaign=guide">app.ediinsight.app</a></div>
       </div>
     </footer>
-    <p class="legal">EDI Insight · Alexandre Voisin, entrepreneur individuel · Issy-les-Moulineaux, France · SIRET 104 758 826 00010<br>Guide susceptible d'évoluer avec l'application. Dernière mise à jour : novembre 2026.</p>
+    <p class="legal">EDI Insight · Alexandre Voisin, entrepreneur individuel · Issy-les-Moulineaux, France · SIRET 104 758 826 00010<br>Guide susceptible d'évoluer avec l'application. Dernière mise à jour : décembre 2026.</p>
     </div>
     <p class="backtop"><a href="#top">↑ Haut de page</a></p>
   </section>
