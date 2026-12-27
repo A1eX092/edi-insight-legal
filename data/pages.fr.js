@@ -61,7 +61,7 @@ module.exports = {
         list: [
           'Codes erreurs EBICS et motifs de rejet SEPA hors ligne',
           'Référentiel ISO 20022 et glossaire métier',
-          'Gratuit, avec une offre Pro intégrée',
+          'Gratuit, avec un abonnement Pro propre à l’app iOS, distinct de celui du web',
         ],
         store: true,
         note: "iOS 16 ou plus récent. Pas de version Android à ce jour — utilisez la version web.",

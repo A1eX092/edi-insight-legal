@@ -39,6 +39,7 @@ module.exports = {
     ],
   },
   ref: {
+    intl: "<b>Auslandsüberweisungen, Land für Land:</b> Angaben zum Empfänger, Verwendungscode, Währung und Entgelte für 250 Länder und Gebiete, kostenlos (in englischer Sprache). <a style=\"color:var(--accent);white-space:nowrap\" href=\"https://app.ediinsight.app/?v=virements&amp;lang=en&amp;utm_source=vitrine&amp;utm_campaign=de-accueil-intl\">Leitfaden öffnen →</a>",
     eyebrow: 'Referenzdaten',
     h2: 'dokumentierte Codes, frei zugänglich',
     p: 'Jeder Code hat seine eigene Seite: die offizielle Bedeutung, was sie im Klartext heißt, die wahrscheinlichen Ursachen und die zu ergreifende Maßnahme. Hier steht alles, was bis heute veröffentlicht ist.',
@@ -111,10 +112,11 @@ module.exports = {
     ],
   },
   prices: {
+    note: "Keine Mehrwertsteuer (Art. 293 B des französischen CGI). Diese Preise gelten für die Web-App; die iOS-App hat ein eigenes, von Apple verwaltetes Abonnement. Team oder Unternehmen: mehrere Nutzer, eine Rechnung, <a style=\"color:var(--accent)\" href=\"mailto:alexandre.voisin@ediinsight.app\">auf Anfrage</a>.",
     eyebrow: 'Preise', h2: 'Pro Modul oder das ganze Werkzeug',
-    p: 'Ohne Bindung. Prüfung, Dateivergleich und beide Referenzdatensätze bleiben kostenlos.',
+    p: 'Ohne Bindung. Prüfung, Dateivergleich, beide Referenzdatensätze und der Leitfaden für Auslandsüberweisungen bleiben kostenlos.',
     items: [
-      { n: 'Kostenlos', v: '0 €', per: '', p: 'Prüfen, vergleichen, eine Testdatei erzeugen, die COUNT_TOTAL Codes einsehen.' },
+      { n: 'Kostenlos', v: '0 €', per: '', p: 'Prüfen, vergleichen, eine Testdatei erzeugen, die COUNT_TOTAL Codes und den Leitfaden für Auslandsüberweisungen einsehen. Mit Konto: 3 kostenlose Lösungen je Referenz.' },
       { n: 'Adressumwandlung', v: '25 €', per: ' / Monat', p: 'Unbegrenzte Umwandlung und Dateiexport. 250 € pro Jahr.' },
       { n: 'Dateigenerator', v: '20 €', per: ' / Monat', p: 'CSV nach SCT und SDD, Rulebook-Prüfung inklusive. 220 € pro Jahr.' },
       { n: 'Pro', v: '35 €', per: ' / Monat', p: 'Das ganze Werkzeug, ohne Limit, Lösungswege inklusive. 360 € pro Jahr.', hi: true },

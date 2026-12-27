@@ -2665,6 +2665,7 @@ ${NAV(lang)}
         <p class="inv-what">${H.ref.achWhat}</p>
       </div>` : ''}
     </div>
+    <p style="margin-top:28px">${H.ref.intl}</p>
   </div>
 </section>
 
@@ -2723,6 +2724,7 @@ ${NAV(lang)}
       <p>${esc(H.prices.p)}</p>
     </div>
     <div class="prices">${prices}</div>
+    <p style="margin-top:18px;font-size:14px;color:var(--muted)">${H.prices.note}</p>
   </div>
 </section>
 

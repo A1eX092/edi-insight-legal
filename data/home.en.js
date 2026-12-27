@@ -39,6 +39,7 @@ module.exports = {
     ],
   },
   ref: {
+    intl: "<b>International transfers, country by country:</b> beneficiary details, purpose code, currency and charges for 250 countries and territories, free. <a style=\"color:var(--accent);white-space:nowrap\" href=\"https://app.ediinsight.app/?v=virements&amp;lang=en&amp;utm_source=vitrine&amp;utm_campaign=accueil-intl\">Open the guide →</a>",
     eyebrow: 'Reference data',
     h2: 'codes documented, free to consult',
     p: "Every code has its own page: the official meaning, what it means in plain words, the likely causes and the action to take. Here is everything published to date.",
@@ -115,10 +116,11 @@ module.exports = {
     ],
   },
   prices: {
+    note: "VAT not applicable, art. 293 B of the French tax code (CGI). These are web app prices; the iOS app has its own subscription, managed by Apple. Team or company: several users, a single invoice, <a style=\"color:var(--accent)\" href=\"mailto:alexandre.voisin@ediinsight.app\">on quotation</a>.",
     eyebrow: 'Pricing', h2: 'Per module, or the whole tool',
-    p: 'No commitment. Validation, file comparison and both reference sets stay free.',
+    p: 'No commitment. Validation, file comparison, both reference sets and the international transfers guide stay free.',
     items: [
-      { n: 'Free', v: '€0', per: '', p: 'Validate, compare, generate a test file, consult the COUNT_TOTAL codes.' },
+      { n: 'Free', v: '€0', per: '', p: 'Validate, compare, generate a test file, consult the COUNT_TOTAL codes and the international transfers guide. 3 free resolutions per library with an account.' },
       { n: 'Converter', v: '€25', per: ' / month', p: 'Unlimited address conversion and file export. €250 per year.' },
       { n: 'Generator', v: '€20', per: ' / month', p: 'CSV to SCT and SDD, rulebook check included. €220 per year.' },
       { n: 'Pro', v: '€35', per: ' / month', p: 'The whole tool, no limits, resolutions included. €360 per year.', hi: true },

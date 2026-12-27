@@ -39,6 +39,7 @@ module.exports = {
     ],
   },
   ref: {
+    intl: "<b>Virements internationaux, pays par pays :</b> données du bénéficiaire, code motif, devise et frais pour 250 pays et territoires, gratuitement. <a style=\"color:var(--accent);white-space:nowrap\" href=\"https://app.ediinsight.app/?v=virements&amp;utm_source=vitrine&amp;utm_campaign=accueil-intl\">Ouvrir le guide →</a>",
     eyebrow: 'Référentiels',
     h2: 'codes documentés, consultables sans compte',
     p: "Chaque code a sa page : la signification officielle, ce qu'elle veut dire en clair, les causes probables et l'action à mener. Voici l'intégralité de ce qui est publié à ce jour.",
@@ -111,10 +112,11 @@ module.exports = {
     ],
   },
   prices: {
+    note: "TVA non applicable, art. 293 B du CGI. Ces tarifs sont ceux de l’app web ; l’app iOS a son propre abonnement, géré par Apple. Équipe ou entreprise : plusieurs utilisateurs, une facture unique, <a style=\"color:var(--accent)\" href=\"mailto:alexandre.voisin@ediinsight.app\">sur devis</a>.",
     eyebrow: 'Tarifs', h2: "Par module, ou tout l'outil",
-    p: "Sans engagement. La validation, la comparaison de fichiers et les deux référentiels restent gratuits.",
+    p: "Sans engagement. La validation, la comparaison de fichiers, les deux référentiels et le guide des virements internationaux restent gratuits.",
     items: [
-      { n: 'Gratuit', v: '0 €', per: '', p: 'Valider, comparer, générer un fichier de test, consulter les COUNT_TOTAL codes.' },
+      { n: 'Gratuit', v: '0 €', per: '', p: 'Valider, comparer, générer un fichier de test, consulter les COUNT_TOTAL codes et les virements internationaux. 3 résolutions offertes par référentiel avec un compte.' },
       { n: 'Convertisseur', v: '25 €', per: ' / mois', p: "Conversion d'adresses illimitée et export des fichiers. 250 € par an." },
       { n: 'Générateur', v: '20 €', per: ' / mois', p: 'CSV vers SCT et SDD, contrôle rulebook intégré. 220 € par an.' },
       { n: 'Pro', v: '35 €', per: ' / mois', p: "Tout l'outil, sans limite, résolutions comprises. 360 € par an.", hi: true },
