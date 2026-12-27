@@ -57,14 +57,15 @@ module.exports = {
       },
       {
         tag: 'Mobilité — iPhone et iPad', h3: 'Version iOS',
-        p: "Le référentiel dans la poche, pour retrouver un code au pied levé : en réunion, chez le client, au téléphone avec sa banque.",
+        p: "Le référentiel dans la poche, plus le contrôle d’un fichier XML et le convertisseur d’adresses : en réunion, chez le client, au téléphone avec sa banque.",
         list: [
           'Codes erreurs EBICS et motifs de rejet SEPA hors ligne',
           'Référentiel ISO 20022 et glossaire métier',
+          'Analyse d’un fichier XML et convertisseur d’adresses, sur l’appareil',
           'Gratuit, avec un abonnement Pro propre à l’app iOS, distinct de celui du web',
         ],
         store: true,
-        note: "iOS 16 ou plus récent. Pas de version Android à ce jour — utilisez la version web.",
+        note: "iOS 17.6 ou plus récent. Pas de version Android à ce jour — utilisez la version web.",
       },
     ],
     sections: [
@@ -78,10 +79,10 @@ module.exports = {
     ],
     faq: [
       { q: "Faut-il télécharger EDI Insight pour l'utiliser sur ordinateur ?", a: "Non. Sur ordinateur, EDI Insight est une application web : elle s'ouvre sur app.ediinsight.app dans n'importe quel navigateur récent. Aucun installeur, aucun .exe, aucun droit administrateur, aucun passage par la DSI." },
-      { q: "Existe-t-il une application à installer sur iPhone ?", a: "Oui, sur l'App Store. La version iOS est pensée pour la consultation en mobilité : les référentiels EBICS et les codes de rejet, disponibles hors ligne. Les modules d'analyse et de génération de fichiers vivent dans la version web." },
+      { q: "Existe-t-il une application à installer sur iPhone ?", a: "Oui, sur l'App Store. La version iOS est pensée pour la mobilité : référentiels EBICS et codes de rejet hors ligne, analyse d'un fichier XML et convertisseur d'adresses. La génération de fichiers, la lecture de plusieurs relevés et la comparaison de fichiers sont sur la version web." },
       { q: "Et une version Android ou un client lourd Windows ?", a: "Il n'y en a pas, et c'est volontaire : la version web couvre déjà Windows, macOS, Linux et Android depuis le navigateur, sans rien installer ni maintenir sur les postes." },
       { q: "Mes fichiers de paiement sont-ils envoyés sur un serveur ?", a: "Non. L'analyse des fichiers XML se fait dans votre navigateur : le contenu de vos fichiers ne quitte pas votre poste." },
-      { q: "Faut-il créer un compte pour commencer ?", a: "Pas pour consulter les référentiels ni pour valider un fichier. Un compte n'est nécessaire que pour les modules sur abonnement : diagnostic complet, convertisseur d'adresses, génération de fichiers réels." },
+      { q: "Faut-il créer un compte pour commencer ?", a: "Pas pour consulter les référentiels ni pour valider un fichier. Un compte n'est nécessaire que pour les modules sur abonnement : diagnostic complet, convertisseur d'adresses, génération de fichiers réels. Avec ou sans compte, vos fichiers sont analysés dans votre navigateur et ne sont pas envoyés sur un serveur." },
     ],
     finalH2: 'Le plus court chemin : ouvrir la page.',
     finalP: 'Déposez un fichier, obtenez le rapport. Gratuit pour commencer, sans installation.',
