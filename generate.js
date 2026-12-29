@@ -1750,6 +1750,18 @@ const STATIC_PAGES = [
   { url: 'produit/convertisseur-adresses/',   prio: '0.8', freq: 'monthly', alt: ALT_MODULE[1] },
   { url: 'produit/generateur-fichiers/',      prio: '0.8', freq: 'monthly', alt: ALT_MODULE[2] },
   { url: 'produit/diagnostic-rejets/',        prio: '0.8', freq: 'monthly', alt: ALT_MODULE[3] },
+  { url: 'produit/analyse-releves-bancaires/', prio: '0.8', freq: 'monthly', alt: ALT_MODULE[4] },
+  { url: 'produit/controles-avant-envoi/', prio: '0.8', freq: 'monthly', alt: ALT_MODULE[5] },
+  { url: 'produit/virements-internationaux/', prio: '0.8', freq: 'monthly', alt: ALT_MODULE[6] },
+  { url: 'produit/comparaison-fichiers/', prio: '0.8', freq: 'monthly', alt: ALT_MODULE[7] },
+  { url: 'en/product/bank-statement-analysis/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[4] },
+  { url: 'en/product/pre-submission-checks/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[5] },
+  { url: 'en/product/international-transfers/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[6] },
+  { url: 'en/product/file-comparison/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[7] },
+  { url: 'de/produkt/kontoauszug-analyse/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[4] },
+  { url: 'de/produkt/pruefung-vor-versand/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[5] },
+  { url: 'de/produkt/auslandsueberweisungen/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[6] },
+  { url: 'de/produkt/dateivergleich/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[7] },
   { url: 'ressources/',          prio: '0.8', freq: 'weekly',  alt: ALT_RESSOURCES },
   { url: 'en/product/',          prio: '0.8', freq: 'monthly', alt: ALT_PRODUIT_HUB },
   { url: 'en/product/sepa-file-validation/', prio: '0.7', freq: 'monthly', alt: ALT_MODULE[0] },
@@ -1982,19 +1994,19 @@ function resolveHref(lang, href) {
 
 const NAV_STR = {
   fr: { produit: 'Produit', ressources: 'Ressources', overview: "Vue d'ensemble",
-        overviewDesc: 'Les quatre modules en une page', others: 'Voir les autres modules',
+        overviewDesc: 'Tous les modules en une page', others: 'Voir les autres modules',
         faq: 'Questions fréquentes', tryTitle: 'Essayer sur un vrai fichier',
         tryText: "Le traitement s'exécute dans votre navigateur : rien n'est transmis ni stocké. La validation et les référentiels sont gratuits.",
         refTitle: 'Les référentiels', ebicsKey: 'Codes erreurs EBICS', isoKey: 'Motifs de rejet ISO',
         addrKey: 'Adresses structurées', guideVal: 'Guide →' },
   en: { produit: 'Product', ressources: 'Resources', overview: 'Overview',
-        overviewDesc: 'The four modules on one page', others: 'See the other modules',
+        overviewDesc: 'All modules on one page', others: 'See the other modules',
         faq: 'Frequently asked questions', tryTitle: 'Try it on a real file',
         tryText: 'Processing runs in your browser: nothing is transmitted or stored. Validation and the reference data are free.',
         refTitle: 'Reference data', ebicsKey: 'EBICS error codes', isoKey: 'ISO reject reasons',
         addrKey: 'Structured addresses', guideVal: 'Guide →' },
   de: { produit: 'Produkt', ressources: 'Ressourcen', overview: 'Überblick',
-        overviewDesc: 'Die vier Module auf einer Seite', others: 'Die anderen Module ansehen',
+        overviewDesc: 'Alle Module auf einer Seite', others: 'Die anderen Module ansehen',
         faq: 'Häufige Fragen', tryTitle: 'An einer echten Datei testen',
         tryText: 'Die Verarbeitung läuft in Ihrem Browser: nichts wird übertragen oder gespeichert. Prüfung und Referenzdaten sind kostenlos.',
         refTitle: 'Die Referenzdaten', ebicsKey: 'EBICS-Fehlercodes', isoKey: 'ISO-Rückweisungsgründe',
@@ -2049,7 +2061,7 @@ ${crumb(lang, [{ label: N.produit, href: SITE + P.produit }, { label: mod.nav }]
     <h1>${esc(mod.h1)}</h1>
     <p class="prod-lead">${esc(mod.lead)}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="${APP}${appLangQuery(lang)}" target="_blank" rel="noopener">${esc(HOME[lang].ctaApp)}</a>
+      <a class="btn btn-primary" href="${mod.app ? APP + mod.app.replace(/&/g, '&amp;') : APP + appLangQuery(lang)}" target="_blank" rel="noopener">${esc(HOME[lang].ctaApp)}</a>
       <a class="btn btn-ghost" href="${SITE}${P.produit}">${esc(N.others)}</a>
     </div>
   </header>
@@ -2090,16 +2102,17 @@ function produitHub(lang = 'fr') {
   const cards = PR.modules.map(m => `
     <a class="card" href="${SITE}${P.produit}${m.slug}/">
       <div class="body">
-        <span class="eyebrow">${esc(m.kicker.replace(/^Module — /, ''))}</span>
+        <span class="eyebrow">${esc(m.kicker.replace(/^Modul(e)? (—|·) /, ''))}</span>
         <h3 style="margin-top:8px">${esc(m.h1)}</h3>
         <p>${esc(m.teaser || m.lead)}</p>
-        <span class="lnk">${lang === 'en' ? 'Explore this module →' : 'Découvrir ce module →'}</span>
+        <span class="lnk">${lang === 'en' ? 'Explore this module →' : lang === 'de' ? 'Modul ansehen →' : 'Découvrir ce module →'}</span>
       </div>
     </a>`).join('');
 
   const hubTitle = lang === 'en'
-    ? 'The EDI Insight modules — validation, addresses, generation, diagnosis'
-    : 'Les modules d’EDI Insight — validation, adresses, génération, diagnostic';
+    ? 'The EDI Insight modules: validation, addresses, generation, statements, rejects'
+    : lang === 'de' ? 'Die Module von EDI Insight: Prüfung, Adressen, Dateien, Auszüge, Rückweisungen'
+    : 'Les modules d’EDI Insight : validation, adresses, génération, relevés, rejets';
   return head({ title: hubTitle, desc: PR.hubDesc, canonical, lang, alt: ALT_PRODUIT_HUB })
 + `
 ${NAV(lang)}

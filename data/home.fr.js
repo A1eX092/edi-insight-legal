@@ -52,7 +52,7 @@ module.exports = {
   },
   modules: {
     eyebrow: 'Le produit',
-    h2: "Quatre gestes du quotidien, un seul fichier à déposer",
+    h2: "Huit gestes du quotidien, réunis dans le navigateur",
     p: "Chaque module répond à une situation concrète d'un service comptable, d'une trésorerie ou d'un back-office de flux.",
     cards: [
       {
@@ -83,6 +83,10 @@ module.exports = {
         p: "Un pacs.002, un pain.002 ou un retour EBICS en main : le motif est traduit en cause réelle, en correction à appliquer et en message transmissible au client.",
         label: 'Découvrir le diagnostic →', to: 'PRODUIT:diagnostic-rejets',
       },
+      {"shot": [["ok", "✓", "camt.053 · MT940 · CFONB 120"], ["wn", "!", "Rupture de solde : février / mars"]], "h3": "Relevés et retours", "p": "Jusqu'à 50 fichiers à la fois : retrouver une écriture, repérer un relevé manquant, lire les rejets.", "label": "Découvrir →", "to": "PRODUIT:analyse-releves-bancaires"},
+      {"shot": [["", "", "SCT · H005 · FR"], ["ok", "✓", "Points de contrôle avant envoi"]], "h3": "Pourquoi ? Avant envoi", "p": "Format, version EBICS, pays : les contraintes connues et les points à contrôler avant d'envoyer.", "label": "Découvrir →", "to": "PRODUIT:controles-avant-envoi"},
+      {"shot": [["", "", "250 pays et territoires"], ["ok", "✓", "Gratuit"]], "h3": "Virements internationaux", "p": "Pays par pays : données du bénéficiaire, code motif, devise et frais. Gratuit.", "label": "Découvrir →", "to": "PRODUIT:virements-internationaux"},
+      {"shot": [["", "", "pain.001.001.03 → .09"], ["ok", "✓", "Gratuit"]], "h3": "Comparer deux fichiers", "p": "Deux fichiers XML côte à côte : ce qui a été ajouté, supprimé ou renommé. Gratuit.", "label": "Découvrir →", "to": "PRODUIT:comparaison-fichiers"},
     ],
   },
   conv: {
@@ -119,7 +123,7 @@ module.exports = {
       { n: 'Gratuit', v: '0 €', per: '', p: 'Valider, comparer, générer un fichier de test, consulter les COUNT_TOTAL codes et les virements internationaux. 3 résolutions offertes par référentiel avec un compte.' },
       { n: 'Convertisseur', v: '25 €', per: ' / mois', p: "Conversion d'adresses illimitée et export des fichiers. 250 € par an." },
       { n: 'Générateur', v: '20 €', per: ' / mois', p: 'CSV vers SCT et SDD, contrôle rulebook intégré. 220 € par an.' },
-      { n: 'Pro', v: '35 €', per: ' / mois', p: "Tout l'outil, sans limite, résolutions comprises. 360 € par an.", hi: true },
+      { n: 'Pro', v: '35 €', per: ' / mois', p: "Tout l'outil : relevés et retours, « Pourquoi ? », résolutions, convertisseur et générateur. 360 € par an.", hi: true },
     ],
   },
   about: {

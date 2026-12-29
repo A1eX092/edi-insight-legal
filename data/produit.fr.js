@@ -4,7 +4,7 @@
  */
 module.exports = {
   hubTitle: 'Les modules d’EDI Insight',
-  hubDesc: "Quatre modules, un seul fichier à déposer : validation, conversion d'adresses, génération de fichiers et diagnostic de rejet. Tout s'exécute dans le navigateur, sans installation ni projet d'intégration.",
+  hubDesc: "Huit modules : validation, conversion d'adresses, génération de fichiers, diagnostic de rejet, lecture des relevés, contrôles avant envoi, virements internationaux et comparaison. Tout s'exécute dans le navigateur, sans installation ni projet d'intégration.",
   modules: [
     {
       slug: 'validation-fichiers-sepa',
@@ -175,6 +175,173 @@ module.exports = {
         { q: "Pourquoi certaines résolutions sont-elles réservées ?", a: "La signification d'un code est publique et le restera. Le travail de qualification — causes classées, marche à suivre, cas particuliers rencontrés — est ce qui prend du temps à produire et à tenir à jour : c'est ce qui est inclus dans l'offre. Trois résolutions par référentiel sont offertes pour juger sur pièces." },
         { q: "Un rejet peut-il être rejoué tel quel ?", a: "Cela dépend du motif : certains appellent une simple correction et un renvoi, d'autres interdisent le rejeu, notamment quand le compte est clos ou le mandat révoqué. Chaque fiche l'indique explicitement." },
       ],
+    },
+    {
+      "slug": "analyse-releves-bancaires",
+      "nav": "Relevés et retours",
+      "navDesc": "camt, MT940, CFONB 120 : chercher et vérifier",
+      "kicker": "Module · relevés",
+      "teaser": "Jusqu'à 50 fichiers à la fois : retrouver une écriture, repérer un relevé manquant, lire les rejets.",
+      "h1": "Lire et fouiller ses relevés bancaires : camt.053, MT940, CFONB 120",
+      "title": "Lire des relevés camt.053, MT940 et CFONB 120 dans le navigateur | EDI Insight",
+      "desc": "Chargez jusqu'à 50 relevés ou comptes rendus : recherche par montant, date ou libellé, couverture des soldes, rejets expliqués, export CSV. Traitement local.",
+      "lead": "Un virement introuvable, un mois de relevés en trois formats, un solde qui ne reprend pas : la réponse est dans les fichiers, encore faut-il pouvoir les lire ensemble.",
+      "sections": [
+        {
+          "h2": "Ce que vous pouvez charger",
+          "p": "De 1 à 50 fichiers, 20 Mo maximum chacun, d'une même famille à la fois.",
+          "list": [
+            "<b>Relevés</b> : camt.053, MT940 et CFONB 120, mélange accepté.",
+            "<b>Retours et impayés</b> : pain.002, pacs.002, camt.054, comptes rendus EBICS.",
+            "<b>Intraday</b> : camt.052 (sans soldes, donc sans bilan de couverture)."
+          ]
+        },
+        {
+          "h2": "Quatre vues",
+          "p": "",
+          "list": [
+            "<b>Relevé</b> : toutes les écritures des fichiers chargés.",
+            "<b>Recherche</b> : montant exact, fourchette ou tolérance, sens, période, texte libre.",
+            "<b>Couverture</b> : période couverte par compte, trous entre relevés et ruptures de solde.",
+            "<b>Rejets</b> : message de la banque, causes probables et actions recommandées."
+          ]
+        },
+        {
+          "h2": "Emporter le résultat",
+          "p": "Les résultats de recherche et les rejets s'exportent en CSV, tous fichiers confondus."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mes relevés sont-ils envoyés sur un serveur ?",
+          "a": "Non. Ils sont lus par votre navigateur et rien n'est stocké."
+        },
+        {
+          "q": "Est-ce gratuit ?",
+          "a": "La lecture des relevés et des retours fait partie de l'offre Pro (35 € par mois ou 360 € par an)."
+        },
+        {
+          "q": "Une recherche sans résultat prouve-t-elle que l'opération n'a pas eu lieu ?",
+          "a": "Non, pas si les relevés chargés ne couvrent pas toute la période. La vue Couverture et un avertissement vous le signalent."
+        }
+      ],
+      "app": "?tab=analyser&a=diagnostiquer"
+    },
+    {
+      "slug": "controles-avant-envoi",
+      "nav": "Pourquoi ? Avant envoi",
+      "navDesc": "Contraintes et points de contrôle",
+      "kicker": "Module · avant envoi",
+      "teaser": "Format, version EBICS, pays : les contraintes connues et les points à contrôler avant d'envoyer.",
+      "h1": "Les points à contrôler avant d'envoyer un fichier à la banque",
+      "title": "Contraintes SEPA et EBICS à vérifier avant l'envoi | EDI Insight",
+      "desc": "Choisissez le format, la version EBICS et le pays : contraintes connues, points de contrôle et niveau de fiabilité de chaque information.",
+      "lead": "Un fichier bien formé peut encore être refusé : format inadapté au pays, plafond, version EBICS, mandat manquant. « Pourquoi ? » rassemble ces contraintes avant l'envoi.",
+      "sections": [
+        {
+          "h2": "Ce que vous choisissez",
+          "p": "",
+          "list": [
+            "<b>Format</b> : SCT, SCT Inst, SDD Core, SDD B2B, trésorerie (ICT), international (XCT).",
+            "<b>Version EBICS</b> : H003, H004 ou H005.",
+            "<b>Pays</b>, et la banque en option."
+          ]
+        },
+        {
+          "h2": "Ce que vous obtenez",
+          "p": "Les contraintes du format, des repères sur la version EBICS et le pays, et une liste de points de contrôle. Chaque section indique son niveau de fiabilité : « Vérifié (référentiel) » ou « Connaissance générale »."
+        },
+        {
+          "h2": "Ses limites",
+          "p": "La réponse est généraliste : l'outil ne dispose pas des spécificités propres à chaque banque. Le cahier des charges de votre banque fait foi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "L'outil connaît-il les règles de ma banque ?",
+          "a": "Non. Il n'invente aucune règle propre à un établissement et vous renvoie vers votre banque."
+        },
+        {
+          "q": "Est-ce gratuit ?",
+          "a": "Cette fonction fait partie de l'offre Pro."
+        }
+      ],
+      "app": "?tab=analyser&a=pourquoi"
+    },
+    {
+      "slug": "virements-internationaux",
+      "nav": "Virements internationaux",
+      "navDesc": "250 pays et territoires",
+      "kicker": "Module · international",
+      "teaser": "Pays par pays : données du bénéficiaire, code motif, devise et frais. Gratuit.",
+      "h1": "Virement international : que demander au bénéficiaire, pays par pays",
+      "title": "Guide des virements internationaux par pays | EDI Insight",
+      "desc": "Pour 250 pays et territoires : données à demander au bénéficiaire, exigences de code motif, devise et frais, à partir de sources officielles. Gratuit.",
+      "lead": "Un virement hors de France revient souvent pour une information manquante. La fiche du pays de destination dit quoi demander avant de saisir.",
+      "sections": [
+        {
+          "h2": "Ce que contient une fiche pays",
+          "p": "",
+          "list": [
+            "Les informations à demander au bénéficiaire.",
+            "Les exigences de code motif.",
+            "La devise et les frais (SHA, OUR, BEN).",
+            "Les sources officielles utilisées."
+          ]
+        },
+        {
+          "h2": "Quand nos sources ne disent rien",
+          "p": "La fiche le signale et vous renvoie vers votre banque."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Est-ce gratuit ?",
+          "a": "Oui, sans compte."
+        },
+        {
+          "q": "Tous les pays ont-ils le même niveau de détail ?",
+          "a": "Non. Une base commune couvre tous les pays ; les codes propres à un pays sont ajoutés source par source."
+        }
+      ],
+      "app": "?v=virements"
+    },
+    {
+      "slug": "comparaison-fichiers",
+      "nav": "Comparer deux fichiers",
+      "navDesc": "Balises ajoutées, supprimées, renommées",
+      "kicker": "Module · comparaison",
+      "teaser": "Deux fichiers XML côte à côte : ce qui a été ajouté, supprimé ou renommé. Gratuit.",
+      "h1": "Comparer deux fichiers ISO 20022",
+      "title": "Comparer deux fichiers pain.001 (.03 et .09) | EDI Insight",
+      "desc": "Déposez deux fichiers ISO 20022 et visualisez les balises ajoutées, supprimées ou renommées. Utile pour préparer une migration. Gratuit, traitement local.",
+      "lead": "Changement de version, de logiciel ou de banque : avant de basculer, il faut savoir ce qui diffère entre l'ancien fichier et le nouveau.",
+      "sections": [
+        {
+          "h2": "Comment faire",
+          "p": "Chargez le fichier A (ancienne version) et le fichier B (nouvelle version), puis lancez la comparaison."
+        },
+        {
+          "h2": "Ce que vous lisez",
+          "p": "",
+          "list": [
+            "Les balises <b>ajoutées</b>.",
+            "Les balises <b>supprimées</b>.",
+            "Les <b>renommages probables</b>, à confirmer."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quels fichiers ?",
+          "a": "Des fichiers XML ISO 20022, par exemple pain.001.001.03 et pain.001.001.09."
+        },
+        {
+          "q": "Est-ce gratuit ?",
+          "a": "Oui."
+        }
+      ],
+      "app": "?tab=analyser&a=comparer"
     },
   ],
 };

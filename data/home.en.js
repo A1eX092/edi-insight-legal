@@ -56,7 +56,7 @@ module.exports = {
   },
   modules: {
     eyebrow: 'The product',
-    h2: 'Four everyday tasks, one file to drop in',
+    h2: 'Eight everyday tasks, all in your browser',
     p: 'Each module answers a concrete situation in an accounting department, a treasury team or a payments back office.',
     cards: [
       {
@@ -87,6 +87,10 @@ module.exports = {
         p: 'With a pacs.002, a pain.002 or an EBICS return in hand, the reason becomes a real cause, a correction to apply and a message you can send to the customer.',
         label: 'Explore the diagnosis →', to: 'PRODUIT:reject-diagnosis',
       },
+      {"shot": [["ok", "✓", "camt.053 · MT940 · CFONB 120"], ["wn", "!", "Balance break: February / March"]], "h3": "Statements and returns", "p": "Up to 50 files at once: find an entry, spot a missing statement, read the rejects.", "label": "Explore →", "to": "PRODUIT:bank-statement-analysis"},
+      {"shot": [["", "", "SCT · H005 · FR"], ["ok", "✓", "Checks before sending"]], "h3": "Why? Pre-submission", "p": "Format, EBICS version, country: known constraints and what to check before sending.", "label": "Explore →", "to": "PRODUIT:pre-submission-checks"},
+      {"shot": [["", "", "250 countries and territories"], ["ok", "✓", "Free"]], "h3": "International transfers", "p": "Country by country: beneficiary details, purpose code, currency and fees. Free.", "label": "Explore →", "to": "PRODUIT:international-transfers"},
+      {"shot": [["", "", "pain.001.001.03 → .09"], ["ok", "✓", "Free"]], "h3": "Compare two files", "p": "Two XML files side by side: what was added, removed or renamed. Free.", "label": "Explore →", "to": "PRODUIT:file-comparison"},
     ],
   },
   conv: {
@@ -123,7 +127,7 @@ module.exports = {
       { n: 'Free', v: '€0', per: '', p: 'Validate, compare, generate a test file, consult the COUNT_TOTAL codes and the international transfers guide. 3 free resolutions per library with an account.' },
       { n: 'Converter', v: '€25', per: ' / month', p: 'Unlimited address conversion and file export. €250 per year.' },
       { n: 'Generator', v: '€20', per: ' / month', p: 'CSV to SCT and SDD, rulebook check included. €220 per year.' },
-      { n: 'Pro', v: '€35', per: ' / month', p: 'The whole tool, no limits, resolutions included. €360 per year.', hi: true },
+      { n: 'Pro', v: '€35', per: ' / month', p: 'The whole tool: statements and returns, “Why?”, resolutions, converter and generator. €360 per year.', hi: true },
     ],
   },
   about: {

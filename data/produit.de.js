@@ -1,7 +1,7 @@
 /** Produktseiten — Deutsch. Gleiche Reihenfolge wie produit.fr.js. */
 module.exports = {
   hubTitle: 'Die Module von EDI Insight',
-  hubDesc: 'Vier Module, eine Datei zum Ablegen: Prüfung, Adressumwandlung, Dateierzeugung und Rückweisungsdiagnose. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.',
+  hubDesc: 'Acht Module: Prüfung, Adressumwandlung, Dateierzeugung, Rückweisungsdiagnose, Kontoauszüge, Prüfung vor dem Versand, Auslandsüberweisungen und Dateivergleich. Alles läuft im Browser, ohne Installation und ohne Integrationsprojekt.',
   modules: [
     {
       slug: 'sepa-dateipruefung',
@@ -172,6 +172,173 @@ module.exports = {
         { q: 'Warum sind manche Lösungswege vorbehalten?', a: 'Die Bedeutung eines Codes ist öffentlich und bleibt es. Die Qualifizierungsarbeit — geordnete Ursachen, Lösungsweg, Sonderfälle aus der Praxis — ist das, was Zeit kostet und gepflegt werden muss: sie gehört zum Abo. Drei Lösungswege je Datensatz sind kostenlos, damit Sie selbst urteilen können.' },
         { q: 'Kann eine Rückweisung unverändert erneut eingereicht werden?', a: 'Das hängt vom Grund ab: manche verlangen nur eine Korrektur und einen erneuten Versand, andere schließen die Wiedereinreichung aus, etwa bei geschlossenem Konto oder widerrufenem Mandat. Jede Seite sagt das ausdrücklich.' },
       ],
+    },
+    {
+      "slug": "kontoauszug-analyse",
+      "nav": "Auszüge und Rückläufer",
+      "navDesc": "camt, MT940, CFONB 120: suchen und prüfen",
+      "kicker": "Modul · Kontoauszüge",
+      "teaser": "Bis zu 50 Dateien gleichzeitig: Buchung finden, fehlenden Auszug erkennen, Rückweisungen lesen.",
+      "h1": "Kontoauszüge lesen und durchsuchen: camt.053, MT940, CFONB 120",
+      "title": "camt.053, MT940 und CFONB 120 im Browser lesen | EDI Insight",
+      "desc": "Bis zu 50 Auszüge oder Statusberichte laden: Suche nach Betrag, Datum oder Text, Saldenabdeckung, Rückweisungen, CSV-Export. Lokale Verarbeitung.",
+      "lead": "Eine fehlende Überweisung, ein Monat Auszüge in drei Formaten, ein Saldo, der nicht anschließt: Die Antwort steht in den Dateien, wenn man sie gemeinsam lesen kann.",
+      "sections": [
+        {
+          "h2": "Was Sie laden können",
+          "p": "1 bis 50 Dateien mit je höchstens 20 MB, jeweils nur eine Dateifamilie.",
+          "list": [
+            "<b>Auszüge</b>: camt.053, MT940 und CFONB 120 (französisches Format), auch gemischt.",
+            "<b>Rückläufer</b>: pain.002, pacs.002, camt.054, EBICS-Protokolle.",
+            "<b>Untertägig</b>: camt.052 (ohne Salden, daher ohne Abdeckungsbericht)."
+          ]
+        },
+        {
+          "h2": "Vier Ansichten",
+          "p": "",
+          "list": [
+            "<b>Auszug</b>: alle Buchungen der geladenen Dateien.",
+            "<b>Suche</b>: exakter Betrag, Bereich oder Toleranz, Soll oder Haben, Zeitraum, Freitext.",
+            "<b>Abdeckung</b>: abgedeckter Zeitraum je Konto, Lücken und Saldenbrüche.",
+            "<b>Rückweisungen</b>: Meldung der Bank, wahrscheinliche Ursachen und empfohlene Maßnahmen."
+          ]
+        },
+        {
+          "h2": "Ergebnisse mitnehmen",
+          "p": "Suchergebnisse und Rückweisungen lassen sich über alle Dateien als CSV exportieren."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Auszüge an einen Server gesendet?",
+          "a": "Nein. Ihr Browser liest sie, gespeichert wird nichts."
+        },
+        {
+          "q": "Ist das kostenlos?",
+          "a": "Die Auswertung von Auszügen und Rückläufern gehört zum Pro-Tarif (35 € pro Monat oder 360 € pro Jahr)."
+        },
+        {
+          "q": "In welcher Sprache ist die App?",
+          "a": "Die App ist auf Französisch und Englisch verfügbar."
+        }
+      ],
+      "app": "?tab=analyser&a=diagnostiquer&lang=en"
+    },
+    {
+      "slug": "pruefung-vor-versand",
+      "nav": "Warum? Vor dem Versand",
+      "navDesc": "Vorgaben und Kontrollpunkte",
+      "kicker": "Modul · vor dem Versand",
+      "teaser": "Format, EBICS-Version, Land: bekannte Vorgaben und Punkte zur Kontrolle vor dem Versand.",
+      "h1": "Was vor dem Versand einer Datei an die Bank zu prüfen ist",
+      "title": "SEPA- und EBICS-Vorgaben vor der Einreichung prüfen | EDI Insight",
+      "desc": "Format, EBICS-Version und Land wählen: bekannte Vorgaben, Kontrollpunkte und Verlässlichkeit jeder Angabe.",
+      "lead": "Auch eine korrekt aufgebaute Datei kann abgelehnt werden: unpassendes Format für das Land, Betragsgrenze, EBICS-Version, fehlendes Mandat. „Warum?“ fasst diese Vorgaben vor dem Versand zusammen.",
+      "sections": [
+        {
+          "h2": "Was Sie wählen",
+          "p": "",
+          "list": [
+            "<b>Format</b>: SCT, SCT Inst, SDD Core, SDD B2B, Treasury (ICT), international (XCT).",
+            "<b>EBICS-Version</b>: H003, H004 oder H005.",
+            "<b>Land</b> und optional die Bank."
+          ]
+        },
+        {
+          "h2": "Was Sie erhalten",
+          "p": "Vorgaben zum Format, Hinweise zu EBICS-Version und Land sowie Kontrollpunkte. Jeder Abschnitt zeigt seine Verlässlichkeit: geprüft anhand der Referenz oder allgemeines Wissen."
+        },
+        {
+          "h2": "Grenzen",
+          "p": "Die Antwort ist allgemein: Bankindividuelle Regeln kennt das Werkzeug nicht. Maßgeblich ist die Spezifikation Ihrer Bank."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kennt das Werkzeug die Regeln meiner Bank?",
+          "a": "Nein. Es erfindet keine bankindividuellen Regeln und verweist an Ihre Bank."
+        },
+        {
+          "q": "Ist das kostenlos?",
+          "a": "Diese Funktion gehört zum Pro-Tarif."
+        }
+      ],
+      "app": "?tab=analyser&a=pourquoi&lang=en"
+    },
+    {
+      "slug": "auslandsueberweisungen",
+      "nav": "Auslandsüberweisungen",
+      "navDesc": "250 Länder und Gebiete",
+      "kicker": "Modul · international",
+      "teaser": "Land für Land: Angaben zum Empfänger, Zahlungszweck-Code, Währung und Entgelte. Kostenlos.",
+      "h1": "Auslandsüberweisung: Was Sie beim Empfänger erfragen müssen",
+      "title": "Leitfaden Auslandsüberweisungen nach Ländern | EDI Insight",
+      "desc": "Für 250 Länder und Gebiete: benötigte Empfängerangaben, Zahlungszweck-Codes, Währung und Entgelte aus offiziellen Quellen. Kostenlos.",
+      "lead": "Eine Auslandsüberweisung kommt oft zurück, weil eine Angabe fehlt. Das Länderblatt sagt, was vorab zu erfragen ist.",
+      "sections": [
+        {
+          "h2": "Inhalt eines Länderblatts",
+          "p": "",
+          "list": [
+            "Die beim Empfänger zu erfragenden Angaben.",
+            "Anforderungen an Zahlungszweck-Codes.",
+            "Währung und Entgeltregelung (SHA, OUR, BEN).",
+            "Die verwendeten offiziellen Quellen."
+          ]
+        },
+        {
+          "h2": "Wenn unsere Quellen schweigen",
+          "p": "Das Blatt weist darauf hin und verweist an Ihre Bank."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ist das kostenlos?",
+          "a": "Ja, ohne Konto."
+        },
+        {
+          "q": "In welcher Sprache ist der Leitfaden in der App?",
+          "a": "Französisch und Englisch."
+        }
+      ],
+      "app": "?v=virements&lang=en"
+    },
+    {
+      "slug": "dateivergleich",
+      "nav": "Zwei Dateien vergleichen",
+      "navDesc": "Hinzugefügte, entfernte, umbenannte Tags",
+      "kicker": "Modul · Vergleich",
+      "teaser": "Zwei XML-Dateien nebeneinander: was hinzugefügt, entfernt oder umbenannt wurde. Kostenlos.",
+      "h1": "Zwei ISO-20022-Dateien vergleichen",
+      "title": "Zwei pain.001-Dateien vergleichen (.03 und .09) | EDI Insight",
+      "desc": "Zwei ISO-20022-Dateien laden und sehen, welche Tags hinzugefügt, entfernt oder umbenannt wurden. Kostenlos, lokale Verarbeitung.",
+      "lead": "Neue Nachrichtenversion, neue Software oder neue Bank: Vor der Umstellung muss klar sein, worin sich alte und neue Datei unterscheiden.",
+      "sections": [
+        {
+          "h2": "So geht es",
+          "p": "Datei A (alte Version) und Datei B (neue Version) laden und den Vergleich starten."
+        },
+        {
+          "h2": "Was Sie sehen",
+          "p": "",
+          "list": [
+            "<b>Hinzugefügte</b> Tags.",
+            "<b>Entfernte</b> Tags.",
+            "<b>Wahrscheinliche Umbenennungen</b>, zu bestätigen."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welche Dateien?",
+          "a": "ISO-20022-XML-Dateien, zum Beispiel pain.001.001.03 und pain.001.001.09."
+        },
+        {
+          "q": "Ist das kostenlos?",
+          "a": "Ja."
+        }
+      ],
+      "app": "?tab=analyser&a=comparer&lang=en"
     },
   ],
 };

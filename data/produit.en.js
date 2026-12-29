@@ -1,7 +1,7 @@
 /** Product pages — English. Same structure as produit.fr.js, same slugs order. */
 module.exports = {
   hubTitle: 'The EDI Insight modules',
-  hubDesc: "Four modules, one file to drop in: validation, address conversion, file generation and reject diagnosis. Everything runs in the browser, with no installation and no integration project.",
+  hubDesc: "Eight modules: validation, address conversion, file generation, reject diagnosis, statement analysis, pre-submission checks, international transfers and file comparison. Everything runs in the browser, with no installation and no integration project.",
   modules: [
     {
       slug: 'sepa-file-validation',
@@ -172,6 +172,173 @@ module.exports = {
         { q: 'Why are some resolutions reserved?', a: 'The meaning of a code is public and will stay public. The qualification work — ranked causes, the procedure, the edge cases seen in the field — is what takes time to produce and keep current: that is what the plan includes. Three resolutions per reference set are free so you can judge for yourself.' },
         { q: 'Can a reject be retried as is?', a: 'It depends on the reason: some call for a simple correction and a resend, others rule out a retry, in particular when the account is closed or the mandate revoked. Every page states this explicitly.' },
       ],
+    },
+    {
+      "slug": "bank-statement-analysis",
+      "nav": "Statements and returns",
+      "navDesc": "camt, MT940, CFONB 120: search and check",
+      "kicker": "Module · statements",
+      "teaser": "Up to 50 files at once: find an entry, spot a missing statement, read the rejects.",
+      "h1": "Read and search bank statements: camt.053, MT940, CFONB 120",
+      "title": "Read camt.053, MT940 and CFONB 120 statements in your browser | EDI Insight",
+      "desc": "Load up to 50 statements or status reports: search by amount, date or text, check balance coverage, read rejects, export CSV. Local processing.",
+      "lead": "A missing transfer, a month of statements in three formats, a balance that does not carry over: the answer is in the files, provided you can read them together.",
+      "sections": [
+        {
+          "h2": "What you can load",
+          "p": "1 to 50 files, up to 20 MB each, one family at a time.",
+          "list": [
+            "<b>Statements</b>: camt.053, MT940 and CFONB 120 (French format), mixed if needed.",
+            "<b>Returns and unpaid items</b>: pain.002, pacs.002, camt.054, EBICS reports.",
+            "<b>Intraday</b>: camt.052 (no balances, so no coverage report)."
+          ]
+        },
+        {
+          "h2": "Four views",
+          "p": "",
+          "list": [
+            "<b>Statement</b>: every entry in the loaded files.",
+            "<b>Search</b>: exact amount, range or tolerance, debit or credit, period, free text.",
+            "<b>Coverage</b>: period covered per account, gaps between statements and balance breaks.",
+            "<b>Rejects</b>: bank message, likely causes and recommended actions."
+          ]
+        },
+        {
+          "h2": "Take the result with you",
+          "p": "Search results and rejects export to CSV, across all files."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Are my statements sent to a server?",
+          "a": "No. Your browser reads them and nothing is stored."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Statement and return analysis is part of the Pro plan (€35 per month or €360 per year)."
+        },
+        {
+          "q": "Does an empty search prove the payment never happened?",
+          "a": "No, not if the loaded statements do not cover the whole period. The Coverage view and a warning tell you so."
+        }
+      ],
+      "app": "?tab=analyser&a=diagnostiquer"
+    },
+    {
+      "slug": "pre-submission-checks",
+      "nav": "Why? Pre-submission",
+      "navDesc": "Constraints and control points",
+      "kicker": "Module · before sending",
+      "teaser": "Format, EBICS version, country: known constraints and what to check before sending.",
+      "h1": "What to check before sending a file to your bank",
+      "title": "SEPA and EBICS constraints to check before submission | EDI Insight",
+      "desc": "Choose the format, EBICS version and country: known constraints, control points and the reliability level of each item.",
+      "lead": "A well-formed file can still be refused: wrong format for the country, a limit, the EBICS version, a missing mandate. “Why?” gathers these constraints before you send.",
+      "sections": [
+        {
+          "h2": "What you choose",
+          "p": "",
+          "list": [
+            "<b>Format</b>: SCT, SCT Inst, SDD Core, SDD B2B, treasury (ICT), international (XCT).",
+            "<b>EBICS version</b>: H003, H004 or H005.",
+            "<b>Country</b>, and optionally the bank."
+          ]
+        },
+        {
+          "h2": "What you get",
+          "p": "Format constraints, notes on the EBICS version and country, and a list of control points. Each section shows its reliability: “Verified (reference)” or “General knowledge”."
+        },
+        {
+          "h2": "Its limits",
+          "p": "The answer is generic: the tool has no bank-specific rules. Your bank's specification prevails."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does the tool know my bank's rules?",
+          "a": "No. It invents no bank-specific rule and refers you to your bank."
+        },
+        {
+          "q": "Is it free?",
+          "a": "This feature is part of the Pro plan."
+        }
+      ],
+      "app": "?tab=analyser&a=pourquoi&lang=en"
+    },
+    {
+      "slug": "international-transfers",
+      "nav": "International transfers",
+      "navDesc": "250 countries and territories",
+      "kicker": "Module · international",
+      "teaser": "Country by country: beneficiary details, purpose code, currency and fees. Free.",
+      "h1": "International transfers: what to ask the beneficiary, country by country",
+      "title": "International transfer guide by country | EDI Insight",
+      "desc": "For 250 countries and territories: what to ask the beneficiary, purpose code requirements, currency and fees, from official sources. Free.",
+      "lead": "A cross-border transfer often comes back because one piece of information is missing. The destination country sheet tells you what to ask first.",
+      "sections": [
+        {
+          "h2": "What a country sheet contains",
+          "p": "",
+          "list": [
+            "The details to request from the beneficiary.",
+            "Purpose code requirements.",
+            "Currency and charges (SHA, OUR, BEN).",
+            "The official sources used."
+          ]
+        },
+        {
+          "h2": "When our sources are silent",
+          "p": "The sheet says so and refers you to your bank."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is it free?",
+          "a": "Yes, no account needed."
+        },
+        {
+          "q": "Is every country equally detailed?",
+          "a": "No. A common base covers all countries; country-specific codes are added source by source."
+        }
+      ],
+      "app": "?v=virements&lang=en"
+    },
+    {
+      "slug": "file-comparison",
+      "nav": "Compare two files",
+      "navDesc": "Tags added, removed, renamed",
+      "kicker": "Module · comparison",
+      "teaser": "Two XML files side by side: what was added, removed or renamed. Free.",
+      "h1": "Compare two ISO 20022 files",
+      "title": "Compare two pain.001 files (.03 and .09) | EDI Insight",
+      "desc": "Drop two ISO 20022 files and see which tags were added, removed or renamed. Useful to prepare a migration. Free, local processing.",
+      "lead": "New message version, new software or new bank: before switching, you need to know how the old and new files differ.",
+      "sections": [
+        {
+          "h2": "How it works",
+          "p": "Load file A (old version) and file B (new version), then run the comparison."
+        },
+        {
+          "h2": "What you see",
+          "p": "",
+          "list": [
+            "<b>Added</b> tags.",
+            "<b>Removed</b> tags.",
+            "<b>Likely renames</b>, to be confirmed."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which files?",
+          "a": "ISO 20022 XML files, for example pain.001.001.03 and pain.001.001.09."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes."
+        }
+      ],
+      "app": "?tab=analyser&a=comparer&lang=en"
     },
   ],
 };

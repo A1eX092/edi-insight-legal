@@ -52,7 +52,7 @@ module.exports = {
   },
   modules: {
     eyebrow: 'Das Produkt',
-    h2: 'Vier Handgriffe des Alltags, eine Datei zum Ablegen',
+    h2: 'Acht Handgriffe des Alltags, alle im Browser',
     p: 'Jedes Modul beantwortet eine konkrete Situation in der Buchhaltung, im Treasury oder im Zahlungsverkehr-Backoffice.',
     cards: [
       {
@@ -83,6 +83,10 @@ module.exports = {
         p: 'Mit einer pacs.002, einer pain.002 oder einer EBICS-Rückmeldung wird aus dem Grund eine echte Ursache, eine Korrektur und eine Nachricht für den Kunden.',
         label: 'Diagnose entdecken →', to: 'PRODUIT:rueckweisungsdiagnose',
       },
+      {"shot": [["ok", "✓", "camt.053 · MT940 · CFONB 120"], ["wn", "!", "Saldenbruch: Februar / März"]], "h3": "Auszüge und Rückläufer", "p": "Bis zu 50 Dateien gleichzeitig: Buchung finden, fehlenden Auszug erkennen, Rückweisungen lesen.", "label": "Entdecken →", "to": "PRODUIT:kontoauszug-analyse"},
+      {"shot": [["", "", "SCT · H005 · FR"], ["ok", "✓", "Kontrollpunkte vor dem Versand"]], "h3": "Warum? Vor dem Versand", "p": "Format, EBICS-Version, Land: bekannte Vorgaben und Punkte zur Kontrolle vor dem Versand.", "label": "Entdecken →", "to": "PRODUIT:pruefung-vor-versand"},
+      {"shot": [["", "", "250 Länder und Gebiete"], ["ok", "✓", "Kostenlos"]], "h3": "Auslandsüberweisungen", "p": "Land für Land: Angaben zum Empfänger, Zahlungszweck-Code, Währung und Entgelte. Kostenlos.", "label": "Entdecken →", "to": "PRODUIT:auslandsueberweisungen"},
+      {"shot": [["", "", "pain.001.001.03 → .09"], ["ok", "✓", "Kostenlos"]], "h3": "Zwei Dateien vergleichen", "p": "Zwei XML-Dateien nebeneinander: was hinzugefügt, entfernt oder umbenannt wurde. Kostenlos.", "label": "Entdecken →", "to": "PRODUIT:dateivergleich"},
     ],
   },
   conv: {
@@ -119,7 +123,7 @@ module.exports = {
       { n: 'Kostenlos', v: '0 €', per: '', p: 'Prüfen, vergleichen, eine Testdatei erzeugen, die COUNT_TOTAL Codes und den Leitfaden für Auslandsüberweisungen einsehen. Mit Konto: 3 kostenlose Lösungen je Referenz.' },
       { n: 'Adressumwandlung', v: '25 €', per: ' / Monat', p: 'Unbegrenzte Umwandlung und Dateiexport. 250 € pro Jahr.' },
       { n: 'Dateigenerator', v: '20 €', per: ' / Monat', p: 'CSV nach SCT und SDD, Rulebook-Prüfung inklusive. 220 € pro Jahr.' },
-      { n: 'Pro', v: '35 €', per: ' / Monat', p: 'Das ganze Werkzeug, ohne Limit, Lösungswege inklusive. 360 € pro Jahr.', hi: true },
+      { n: 'Pro', v: '35 €', per: ' / Monat', p: 'Das ganze Werkzeug: Auszüge und Rückläufer, „Warum?“, Lösungswege, Umwandlung und Dateierzeugung. 360 € pro Jahr.', hi: true },
     ],
   },
   about: {
