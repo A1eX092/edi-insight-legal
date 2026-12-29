@@ -222,7 +222,7 @@ module.exports = {
           "a": "No, not if the loaded statements do not cover the whole period. The Coverage view and a warning tell you so."
         }
       ],
-      "app": "?tab=analyser&a=diagnostiquer"
+      "app": "?tab=analyser&a=diagnostiquer&lang=en"
     },
     {
       "slug": "pre-submission-checks",
